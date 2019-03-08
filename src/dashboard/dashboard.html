@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en" >
+
+  <!-- Page Wrapper -->
+  <div id="wrapper" >
+
+    <!-- Sidebar -->
+    <ul class="navbar-nav bg-gradient-primary sidebar sidebar-dark accordion" id="accordionSidebar">
+
+      <!-- Sidebar - Brand -->
+      <a class="sidebar-brand d-flex  align-items-center">
+
+        <img alt="Brand" src={{logo}}>
+
+      </a>
+
+      <!-- Divider -->
+      <hr class="sidebar-divider my-0">
+
+      <!-- Nav Item - Dashboard -->
+      <li class="nav-item active">
+        <a class="nav-link" >
+          <i class="fas fa-fw fa-tachometer-alt"></i>
+          <span>Cyclosporin</span></a>
+      </li>
+
+      <!-- Divider -->
+      <hr class="sidebar-divider">
+
+      <!-- Heading -->
+      <div class="sidebar-heading">
+        Interface
+      </div>
+
+      <!-- Nav Item - Pages Collapse Menu -->
+      <li class="nav-item">
+        <a class="nav-link collapsed"  data-toggle="collapse" data-target="#collapseTwo" aria-expanded="true" aria-controls="collapseTwo">
+          <i class="fas fa-fw fa-cog"></i>
+          <span>Components</span>
+        </a>
+        <div id="collapseTwo" class="collapse" aria-labelledby="headingTwo" data-parent="#accordionSidebar">
+          <div class="bg-white py-2 collapse-inner rounded">
+            <h6 class="collapse-header">Custom Components:</h6>
+            <a class="collapse-item" >Buttons</a>
+            <a class="collapse-item" >Cards</a>
+          </div>
+        </div>
+      </li>
+
+      <!-- Divider -->
+      <hr class="sidebar-divider">
+
+      <!-- Heading -->
+      <div class="sidebar-heading">
+        Addons
+      </div>
+
+      <!-- Nav Item - Pages Collapse Menu -->
+      <li class="nav-item">
+        <a class="nav-link collapsed" data-toggle="collapse" data-target="#collapsePages" aria-expanded="true" aria-controls="collapsePages">
+          <i class="fas fa-fw fa-folder"></i>
+          <span>Pages</span>
+        </a>
+        <div id="collapsePages" class="collapse" aria-labelledby="headingPages" data-parent="#accordionSidebar">
+          <div class="bg-white py-2 collapse-inner rounded">
+            <h6 class="collapse-header">Login Screens:</h6>
+            <a class="collapse-item" >Login</a>
+            <div class="collapse-divider"></div>
+            <h6 class="collapse-header">Other Pages:</h6>
+            <a class="collapse-item">404 Page</a>
+          </div>
+        </div>
+      </li>
+
+      <!-- Divider -->
+      <hr class="sidebar-divider d-none d-md-block">
+
+      <!-- Sidebar Toggler (Sidebar) -->
+      <div class="text-center d-none d-md-inline">
+        <button class="rounded-circle border-0" id="sidebarToggle" ng-click="changeImg()" ></button>
+
+      </div>
+
+    </ul>
+    <!-- End of Sidebar -->
+    <!-- Content Wrapper -->
+    <div id="content-wrapper" class="d-flex flex-column">
+
+      <!-- Main Content -->
+      <div id="content">
+
+        <!-- Topbar -->
+        <nav class="navbar navbar-expand navbar-light bg-white topbar mb-4 static-top shadow">
+
+          <!-- Sidebar Toggle (Topbar) -->
+          <button id="sidebarToggleTop" class="btn btn-link d-md-none rounded-circle mr-3">
+            <i class="fa fa-bars"></i>
+          </button>
+
+        </nav>
+        <!-- End of Topbar -->
+
+        <!-- Begin Page Content -->
+        <div class="container-fluid">
+
+          <!-- Page Heading -->
+          <div class="d-sm-flex align-items-center justify-content-between mb-4">
+            <h1 class="h3 mb-0 text-gray-800">Cyclosporin</h1>
+            <a href="#" class="d-none d-sm-inline-block btn btn-sm btn-primary shadow-sm"><i class="fas fa-download fa-sm text-white-50"></i> Generate Report</a>
+          </div>
+
+
+          <!-- Content Row -->
+
+          <div class="row">
+            <!-- Pie Chart -->
+            <div class="col-xl-4 col-lg-5">
+              <div class="card shadow mb-4">
+                <!-- Card Header - Dropdown -->
+                <div class="card-header py-3 d-flex flex-row align-items-center justify-content-between">
+                  <h6 class="m-0 font-weight-bold text-primary">Molecular structure</h6>
+                    <!-- put a -->
+                    <i class="fa fa-plus btn-zoom"  id="zoom_in"></i>
+                    <i class="fa fa-minus btn-zoom" id="zoom_out"></i>
+
+                  <div class="dropdown no-arrow">
+                    <a class="dropdown-toggle" role="button" id="dropdownMenuLink1" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                      <i class="fas fa-ellipsis-v fa-sm fa-fw text-gray-400"></i>
+                    </a>
+                    <div class="dropdown-menu dropdown-menu-right shadow animated--fade-in" aria-labelledby="dropdownMenuLink1">
+                      <div class="dropdown-header">Dropdown Header:</div>
+                      <a class="dropdown-item">Action</a>
+                      <a class="dropdown-item">Another action</a>
+                      <div class="dropdown-divider"></div>
+                      <a class="dropdown-item">Something else here</a>
+                    </div>
+                  </div>
+                </div>
+                <!-- Card Body -->
+                <div class="card-body" id="mol">
+                  <div class="chart-area">
+                    <molecule data="data">
+
+                    </molecule>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <!-- Area Chart -->
+            <div class="col-xl-8 col-lg-7">
+              <div class="card shadow mb-4">
+                <!-- Card Header - Dropdown -->
+                <div class="card-header py-3 d-flex flex-row align-items-center justify-content-between">
+                  <h6 class="m-0 font-weight-bold text-primary">Spectrum</h6>
+                  <div class="dropdown no-arrow">
+                    <a class="dropdown-toggle" role="button" id="dropdownMenuLink2" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                      <i class="fas fa-ellipsis-v fa-sm fa-fw text-gray-400"></i>
+                    </a>
+                    <div class="dropdown-menu dropdown-menu-right shadow animated--fade-in" aria-labelledby="dropdownMenuLink2">
+                      <div class="dropdown-header">Dropdown Header:</div>
+                      <a class="dropdown-item" >Action</a>
+                      <a class="dropdown-item" >Another action</a>
+                      <div class="dropdown-divider"></div>
+                      <a class="dropdown-item">Something else here</a>
+                    </div>
+                  </div>
+                </div>
+                <!-- Card Body -->
+                <div class="card-body">
+
+                  <div class="chart-area">
+                    <spectrum data="peaks"> <!--[{mz:26,perci:59},{mz:156,perci:88},{mz:226,perci:22},{mz:526,perci:30}] -->
+                    </spectrum>
+                  </div>
+
+
+                  <!--
+                 <div class="chart-area">
+                   <svg id="chart" ></svg>
+                  </div>
+                      -->
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card shadow mb-4">
+            <div class="card-header py-3">
+              <h6 class="m-0 font-weight-bold text-primary">Peaks Annotation</h6>
+            </div>
+            <div class="card-body">
+              <div class="table-responsive"  >
+
+                <table class="table table-bordered" id="dataTable" width="100%" cellspacing="0" >
+
+                  <thead>
+                  <tr>
+                    <th>m/z</th>
+                    <th>Intensity</th>
+                    <th>Charge</th>
+                    <th>Mass</th>
+                    <th>ppm</th>
+                    <th>Peptide</th>
+                    <th>Neutral Losses</th>
+                  </tr>
+                  </thead>
+
+                  <tbody>
+                    <tr ng-repeat="p in peaks"> <!--ng-repeat-start-->
+                      <td >{{p.mz.toFixed(4)}}</td><!--rowspan={{p.annot.length}}-->
+                      <td >{{p.i.toFixed(4)}}</td><!--rowspan={{p.annot.length}}-->
+                      <td>{{p.annot[0].charge}}</td>
+                      <td>{{p.annot[0].mass.toFixed(4)}}</td>
+                      <td>{{p.annot[0].mzdiff.toFixed(1)}}</td>
+                      <td>{{p.annot[0].annot}}</td>
+                      <td>{{p.annot[0].nl}}</td>
+
+                    </tr>
+                    <!--
+                    <tr ng-repeat-end ng-repeat="a in p.annot.slice(1,annot.length)">
+                      <td>
+                        {{a.charge}}
+                      </td>
+                      <td>
+                        {{a.mass.toFixed(4)}}
+                      </td>
+                      <td>
+                        {{a.mzdiff.toFixed(1)}}
+                      </td>
+                      <td>
+                        {{a.annot}}
+                      </td>
+                      <td>
+                        {{a.nl}}
+                      </td>
+                    </tr>
+                    -->
+                  </tbody>
+                </table>
+
+              </div>
+            </div>
+          </div>
+
+        </div>
+        <!-- /.container-fluid -->
+
+      </div>
+      <!-- End of Main Content -->
+
+      <!-- Footer -->
+      <footer class="sticky-footer bg-white">
+        <div class="container my-auto">
+          <div class="copyright text-center my-auto">
+            <span>Copyright &copy; Your Website 2019</span>
+          </div>
+        </div>
+      </footer>
+      <!-- End of Footer -->
+
+    </div>
+    <!-- End of Content Wrapper -->
+
+  </div>
+  <!-- End of Page Wrapper -->
+
+  <!-- Scroll to Top Button-->
+  <a class="scroll-to-top rounded" href="#page-top">
+    <i class="fas fa-angle-up"></i>
+  </a>
+
+
+</html>
