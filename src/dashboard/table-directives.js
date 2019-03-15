@@ -61,7 +61,6 @@
                             $(this).parent("td").html($(this).val());
 
                             // console.log(  $(this).val());
-
                             //if we want to change the original data in scope it has to be here!
                         });
                         $(this).parents("tr").find(".fa-check-circle, .fa-edit").toggle();
