@@ -12056,13 +12056,99 @@ rect{
 }
 #dataTable{
   padding: 1.25rem;
+  height: 500px !important;
+  overflow: scroll;
 }
 .card-body{
   padding: 0 !important;
+
 }
 .sidebar-brand img
 {
   max-height: 70px;
   margin-bottom: 10px;
   margin-left:10px;
+}
+
+
+td.details-control {
+  text-align:center;
+
+}
+
+.extraAnnot{
+    display:none;
+    background-color: #f8f9fc;
+}
+.fa-check-circle{
+    display:none;
+
+}
+i{
+    cursor: pointer;
+}
+
+.errorInput {
+  border-color: #f50000;
+}
+.icon-blue {
+  color: #4f78e5;
+}
+.icon-blue:hover {
+  color: #234575;
+}
+
+.icon-green {
+  color: #009400;
+}
+.icon-green:hover {
+  color: greenyellow;
+}
+
+.icon-gray:hover {
+  color: #2f3541;
+}
+
+.fa-minus-square{
+  color: #d20000;
+}
+.fa-minus-square:hover {
+  color: #6a0000;
+}
+
+
+.sortable::after,.sortable::before,.sort_asc::before,.sort_asc::after,.sort_desc::before, .sort_desc::after{
+  position: absolute;
+  opacity:0.3;
+ }
+.sortable::after,.sort_asc::after,.sort_desc::after{
+  right: 0.5em;
+  content: "\2193";
+}
+
+.sortable::before,.sort_asc::before,.sort_desc::before{
+  right: 1em;
+  content: "\2191";
+
+}
+.sort_asc::before,.sort_desc::after {
+  opacity: 1;
+}
+th{
+  position: relative;
+  cursor: pointer;
+}
+.fa-trash{
+    font-size: 1.1em;
+    margin-top: 7px;
+}
+
+.fa-pen{
+    color: white;
+    margin-top: 1px;
+    font-size: 0.5em
+}
+.xs{
+  font-size:0.7rem;
+  padding: 0.15rem 0.5rem;
 }

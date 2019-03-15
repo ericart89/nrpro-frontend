@@ -89,22 +89,19 @@
       <!-- Main Content -->
       <div id="content">
 
-        <!-- Topbar -->
+        <!-- Topbar
         <nav class="navbar navbar-expand navbar-light bg-white topbar mb-4 static-top shadow">
-
-          <!-- Sidebar Toggle (Topbar) -->
           <button id="sidebarToggleTop" class="btn btn-link d-md-none rounded-circle mr-3">
             <i class="fa fa-bars"></i>
           </button>
-
-        </nav>
+        </nav>-->
         <!-- End of Topbar -->
 
         <!-- Begin Page Content -->
         <div class="container-fluid">
 
           <!-- Page Heading -->
-          <div class="d-sm-flex align-items-center justify-content-between mb-4">
+          <div class="d-sm-flex align-items-center justify-content-between mb-4 mt-4">
             <h1 class="h3 mb-0 text-gray-800">Cyclosporin</h1>
             <a href="#" class="d-none d-sm-inline-block btn btn-sm btn-primary shadow-sm"><i class="fas fa-download fa-sm text-white-50"></i> Generate Report</a>
           </div>
@@ -184,38 +181,141 @@
             </div>
           </div>
 
-          <div class="card shadow mb-4">
-            <div class="card-header py-3">
-              <h6 class="m-0 font-weight-bold text-primary">Peaks Annotation</h6>
-            </div>
-            <div class="card-body">
-              <div class="table-responsive"  >
 
-                <table class="table table-bordered" id="dataTable" width="100%" cellspacing="0" >
+          <div class="card shadow mb-4">
+            <div class="card-header py-3 d-flex flex-row align-items-center justify-content-between">
+              <h6 class="m-0 font-weight-bold text-primary">Peaks Annotation</h6>
+
+              <form class="form-inline">
+                <i class="fas fa-sync-alt icon-gray" ng-click="refresh()"></i>
+                <span class="fa-stack mr-1 icon-gray" data-toggle="modal" data-target="#modalRmAnnot">
+                  <i class="fas fa-trash fa-stack-2x "></i>
+                  <i class="fas fa-pen fa-stack-1x"></i>
+                </span>
+
+                <!-- Modal -->
+                <div class="modal fade" id="modalRmAnnot" tabindex="-1" role="dialog" aria-labelledby="modalLabel" aria-hidden="true">
+                  <div class="modal-dialog" role="document">
+                    <div class="modal-content">
+                      <div class="modal-header">
+                        <h5 class="modal-title" id="modalLabel">Warning</h5>
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                          <span aria-hidden="true">&times;</span>
+                        </button>
+                      </div>
+                      <div class="modal-body">
+                        All the annotations (automatic and manual) will be erased. Do you want to perfrom this action?
+                      </div>
+                      <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancel</button>
+                        <button type="button" class="btn btn-primary" ng-click="removeAnnot()" data-dismiss="modal">Accept</button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <button type="button" class="btn btn-sm xs btn-danger mr-4" data-toggle="modal" data-target="#myModal">Reset</button>
+
+                <!-- Modal -->
+                <div class="modal fade" id="myModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+                  <div class="modal-dialog" role="document">
+                    <div class="modal-content">
+                      <div class="modal-header">
+                        <h5 class="modal-title" id="exampleModalLabel">Warning</h5>
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                          <span aria-hidden="true">&times;</span>
+                        </button>
+                      </div>
+                      <div class="modal-body">
+                        The manual changes will be erased to restore the original output. Do you want to perfrom this action?
+                      </div>
+                      <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancel</button>
+                        <button type="button" class="btn btn-primary" ng-click="peaks=original" data-dismiss="modal">Accept</button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+
+
+                <input ng-model="searchText" class=" form-control form-control-sm mr-4" type="text" placeholder="Search">
+
+                <div class=" btn-group mr-2" role="group" aria-label="Button group with nested dropdown">
+
+                  <button type="button" class="btn btn-sm btn-primary" ng-click="annotFilter=undefined" >All</button>
+                  <button type="button" class="btn btn-sm btn-success" ng-click="annotFilter=true">Annotated</button>
+                  <button type="button" class="btn btn-sm btn-warning" ng-click="annotFilter=false">Unannotated</button>
+
+                </div>
+
+                <div class="btn-group" role="group">
+                  <button id="btnGroupDrop1" type="button" class="btn btn-sm btn-secondary dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                    <i class="fa fa-download"></i>
+                  </button>
+                  <div class="dropdown-menu" aria-labelledby="btnGroupDrop1">
+                    <a class="dropdown-item" href="#" ng-click="downloadCsv()">CSV</a>
+                    <a class="dropdown-item" href="#" ng-click="downloadExcel()">XLS</a>
+                    <a class="dropdown-item" href="#" ng-click="downloadJson()">JSON</a>
+
+                  </div>
+                </div>
+              </form>
+
+            </div>
+            <div class="card-body" id="dataTable" >
+              <tbody class="table-responsive" >
+
+                <table class="table table-bordered"  width="100%" cellspacing="0" >
 
                   <thead>
                   <tr>
-                    <th>m/z</th>
-                    <th>Intensity</th>
-                    <th>Charge</th>
-                    <th>Mass</th>
-                    <th>ppm</th>
+
+                    <th></th>
+                    <th ng-click="sortData('mz')" ng-class="getSortClass('mz')">m/z</th>
+                    <th ng-click="sortData('i')" ng-class="getSortClass('i')">Intensity</th>
+                    <th ng-click="sortData('annot[0].charge')" ng-class="getSortClass('annot[0].charge')">Charge</th>
+                    <th ng-click="sortData('annot[0].mass')" ng-class="getSortClass('annot[0].mass')">Mass</th>
+                    <th ng-click="sortData('annot[0].mzdiff')" ng-class="getSortClass('annot[0].mzdiff')">ppm</th>
                     <th>Peptide</th>
                     <th>Neutral Losses</th>
+                    <th ></th>
                   </tr>
+
                   </thead>
 
-                  <tbody>
-                    <tr ng-repeat="p in peaks"> <!--ng-repeat-start-->
-                      <td >{{p.mz.toFixed(4)}}</td><!--rowspan={{p.annot.length}}-->
-                      <td >{{p.i.toFixed(4)}}</td><!--rowspan={{p.annot.length}}-->
+                  <tbody  ng-repeat="p in peaks | orderBy:sortColumn:reverseSort | filter:searchText | filter:{hasAnnot:annotFilter}" >
+                    <tr> <!--ng-repeat-start-->
+
+                      <td class="details-control">
+                        <i class="fa fa-plus-square icon-blue" aria-hidden="true" ng-if="p.annot.length>1"></i>
+                      </td>
+                      <td>{{p.mz | number:4}}</td><!--rowspan={{p.annot.length}}-->
+                      <td>{{p.i | number:4}}</td><!--rowspan={{p.annot.length}}-->
                       <td>{{p.annot[0].charge}}</td>
-                      <td>{{p.annot[0].mass.toFixed(4)}}</td>
-                      <td>{{p.annot[0].mzdiff.toFixed(1)}}</td>
+                      <td>{{p.annot[0].mass | number:4}}</td>
+                      <td>{{p.annot[0].mzdiff | number:1}}</td>
                       <td>{{p.annot[0].annot}}</td>
                       <td>{{p.annot[0].nl}}</td>
+                      <td class="text-center">
+                        <i add-row data="p" class="fas fa-check-circle icon-green"></i>
+                        <i edit-row class="fas fa-edit icon-blue"></i>
+                      </td>
 
                     </tr>
+
+                    <tr class="extraAnnot" ng-repeat="a in p.annot.slice(1,annot.length)">
+                      <td colspan="3"></td>
+
+                      <td>{{a.charge}}</td>
+                      <td>{{a.mass.toFixed(4)}}</td>
+                      <td>{{a.mzdiff.toFixed(1)}}</td>
+                      <td>{{a.annot}}</td>
+                      <td>{{a.nl}}</td>
+                    </tr>
+                  </tbody>
+
+
                     <!--
                     <tr ng-repeat-end ng-repeat="a in p.annot.slice(1,annot.length)">
                       <td>
@@ -235,13 +335,11 @@
                       </td>
                     </tr>
                     -->
-                  </tbody>
-                </table>
 
-              </div>
+                </table>
+              </tbody>
             </div>
           </div>
-
         </div>
         <!-- /.container-fluid -->
 
@@ -252,7 +350,7 @@
       <footer class="sticky-footer bg-white">
         <div class="container my-auto">
           <div class="copyright text-center my-auto">
-            <span>Copyright &copy; Your Website 2019</span>
+            <span>Copyright &copy; NRPro 2019</span>
           </div>
         </div>
       </footer>

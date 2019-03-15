@@ -11,6 +11,7 @@
             restrict:'E',
             scope: { data: '='},
             link:  function (scope, element) {
+
                     var data=scope.data;
                     var color = d3.scale.category10();
                     /*
