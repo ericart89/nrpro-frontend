@@ -3,7 +3,7 @@
 var app=angular.module('dashboard');
 
 app.directive('spectrum', function () {
-    //it's like a constructor
+
     return{
         restrict:'E',
         scope: { data: '='},
@@ -253,14 +253,8 @@ app.directive('spectrum', function () {
                         else
                             return "";
                     });
-
                 }
-
-
-
-
         }
     };
-
 });
 })();

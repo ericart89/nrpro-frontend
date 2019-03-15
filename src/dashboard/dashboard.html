@@ -6,27 +6,20 @@
 
     <!-- Sidebar -->
     <ul class="navbar-nav bg-gradient-primary sidebar sidebar-dark accordion" id="accordionSidebar">
-
       <!-- Sidebar - Brand -->
       <a class="sidebar-brand d-flex  align-items-center">
-
         <img alt="Brand" src={{logo}}>
-
       </a>
-
       <!-- Divider -->
       <hr class="sidebar-divider my-0">
-
       <!-- Nav Item - Dashboard -->
       <li class="nav-item active">
         <a class="nav-link" >
           <i class="fas fa-fw fa-tachometer-alt"></i>
           <span>Cyclosporin</span></a>
       </li>
-
       <!-- Divider -->
       <hr class="sidebar-divider">
-
       <!-- Heading -->
       <div class="sidebar-heading">
         Interface
@@ -166,16 +159,10 @@
                 <div class="card-body">
 
                   <div class="chart-area">
-                    <spectrum data="peaks"> <!--[{mz:26,perci:59},{mz:156,perci:88},{mz:226,perci:22},{mz:526,perci:30}] -->
+                    <spectrum data="peaks">
                     </spectrum>
                   </div>
 
-
-                  <!--
-                 <div class="chart-area">
-                   <svg id="chart" ></svg>
-                  </div>
-                      -->
                 </div>
               </div>
             </div>
@@ -194,50 +181,17 @@
                 </span>
 
                 <!-- Modal -->
-                <div class="modal fade" id="modalRmAnnot" tabindex="-1" role="dialog" aria-labelledby="modalLabel" aria-hidden="true">
-                  <div class="modal-dialog" role="document">
-                    <div class="modal-content">
-                      <div class="modal-header">
-                        <h5 class="modal-title" id="modalLabel">Warning</h5>
-                        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                          <span aria-hidden="true">&times;</span>
-                        </button>
-                      </div>
-                      <div class="modal-body">
-                        All the annotations (automatic and manual) will be erased. Do you want to perfrom this action?
-                      </div>
-                      <div class="modal-footer">
-                        <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancel</button>
-                        <button type="button" class="btn btn-primary" ng-click="removeAnnot()" data-dismiss="modal">Accept</button>
-                      </div>
-                    </div>
-                  </div>
+                <div nrpro-modal message="All the annotations (automatic and manual) will be erased. Do you want to perfrom this action?"
+                     callback= "removeAnnot()" class="modal fade" id="modalRmAnnot"
+                     tabindex="-1" role="dialog" aria-labelledby="modalLabel" aria-hidden="true">
                 </div>
 
-                <button type="button" class="btn btn-sm xs btn-danger mr-4" data-toggle="modal" data-target="#myModal">Reset</button>
+                <button type="button" class="btn btn-sm xs btn-danger mr-4" data-toggle="modal" data-target="#modalReset">Reset</button>
 
                 <!-- Modal -->
-                <div class="modal fade" id="myModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
-                  <div class="modal-dialog" role="document">
-                    <div class="modal-content">
-                      <div class="modal-header">
-                        <h5 class="modal-title" id="exampleModalLabel">Warning</h5>
-                        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                          <span aria-hidden="true">&times;</span>
-                        </button>
-                      </div>
-                      <div class="modal-body">
-                        The manual changes will be erased to restore the original output. Do you want to perfrom this action?
-                      </div>
-                      <div class="modal-footer">
-                        <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancel</button>
-                        <button type="button" class="btn btn-primary" ng-click="peaks=original" data-dismiss="modal">Accept</button>
-                      </div>
-                    </div>
-                  </div>
+                <div  nrpro-modal callback="reset()" message="The manual changes will be erased to restore the original output. Do you want to perfrom this action?"
+                      class="modal fade" id="modalReset" tabindex="-1" role="dialog" aria-labelledby="modalLabel" aria-hidden="true">
                 </div>
-
-
 
                 <input ng-model="searchText" class=" form-control form-control-sm mr-4" type="text" placeholder="Search">
 
@@ -314,34 +268,11 @@
                       <td>{{a.nl}}</td>
                     </tr>
                   </tbody>
-
-
-                    <!--
-                    <tr ng-repeat-end ng-repeat="a in p.annot.slice(1,annot.length)">
-                      <td>
-                        {{a.charge}}
-                      </td>
-                      <td>
-                        {{a.mass.toFixed(4)}}
-                      </td>
-                      <td>
-                        {{a.mzdiff.toFixed(1)}}
-                      </td>
-                      <td>
-                        {{a.annot}}
-                      </td>
-                      <td>
-                        {{a.nl}}
-                      </td>
-                    </tr>
-                    -->
-
                 </table>
               </tbody>
             </div>
           </div>
         </div>
-        <!-- /.container-fluid -->
 
       </div>
       <!-- End of Main Content -->

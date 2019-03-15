@@ -14,11 +14,7 @@
 
                     var data=scope.data;
                     var color = d3.scale.category10();
-                    /*
-                     var margin = {top: -5, right: 0, bottom: -5, left: 0};
-                     var width = 700- margin.left - margin.right,//960
-                         height = 450- margin.top - margin.bottom;//500
-             */
+
                     var width = "100%";
                     var height = "100%";//500
 
@@ -175,16 +171,10 @@
 
                     }
 
-
                     function dragstarted(d) {
                         d3.event.sourceEvent.stopPropagation();
                         d3.select(this).classed("dragging", true);
                     }
-                    /*
-                                    function zoomed() {
-                                        container.attr("transform", "translate(" + d3.event.translate + ")scale(" + d3.event.scale + ")");
-                                    }
-                    */
 
                     function zoomed() {
                         container.attr("transform",

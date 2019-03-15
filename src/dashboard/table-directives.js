@@ -6,6 +6,30 @@
 
     var app=angular.module('dashboard');
 
+    app.directive('detailsControl', function () {
+        return{
+            restrict:'C',
+            link:  function (scope, element) {
+                element.on("click",  function () {
+                    var tr=$(this).closest('tr');
+                    var tdi = $(this).find("i.fa");
+                    var extraAnnot=tr.siblings();
+
+                    if(extraAnnot.is(':visible')){
+                        extraAnnot.hide();
+                        tr.removeClass('shown');
+                        tdi.first().removeClass('fa-minus-square');
+                        tdi.first().addClass('fa-plus-square');
+                    }else{
+                        extraAnnot.show();
+                        tr.addClass('shown');
+                        tdi.first().removeClass('fa-plus-square');
+                        tdi.first().addClass('fa-minus-square');
+                    }
+                });
+            }
+        }
+    });
     app.directive('addRow', function () {
         return{
             restrict:'A',
@@ -18,7 +42,7 @@
                     var input = $(this).parents("tr").find('input[type="text"]');
 
 
-                   //console.log($(this).parents("tr").children().first().css( "border-color" ,"red"));
+                    //console.log($(this).parents("tr").children().first().css( "border-color" ,"red"));
                     input.each(function(){
                         if(!$(this).val()){
                             $(this).addClass("errorInput");//css( "border-color" ,"red");
@@ -36,7 +60,7 @@
                         input.each(function(){
                             $(this).parent("td").html($(this).val());
 
-                           // console.log(  $(this).val());
+                            // console.log(  $(this).val());
 
                             //if we want to change the original data in scope it has to be here!
                         });
@@ -61,4 +85,16 @@
             }
         }
     });
+
+    app.directive('nrproModal', function () {
+        return{
+            restrict:'EA',
+            scope:{
+                callback:"&",
+                message:"@"
+            },
+            templateUrl: 'dashboard/modal-template.html'
+        }
+    });
+
 })();

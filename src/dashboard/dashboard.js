@@ -10,8 +10,6 @@
                     resolve:{
                         resp: function(TestSpectrumService){
                             return TestSpectrumService.getSpectrumTest();
-
-
                         }
                     }
                 })
@@ -20,12 +18,11 @@
 
    app.controller('dashboardController', ["$scope", "resp", function dashboardController($scope, resp){
 
-        $scope.annotFilter=undefined;
+       $scope.annotFilter=undefined;
 
-        $scope.data=resp.data;
-        var peaksData = resp.data;
-
-        var peaks = [];
+       $scope.data=resp.data;
+       var peaksData = resp.data;
+       var peaks = [];
 
         var maxI = d3.max(peaksData.peaks, function (d) {
             return +d.i;
@@ -67,46 +64,48 @@
             });
 
         });
+
         $scope.peaks=peaks;
-       $scope.original=angular.copy($scope.peaks);
-       $scope.unfiltered=peaks;
-       $scope.logo="images\\logo.png";
-       var toggled=false;
-       $scope.changeImg= function() {
+        $scope.unfiltered=peaks;
+        $scope.original=angular.copy($scope.peaks);
+
+        $scope.logo="images\\logo.png";
+        var toggled=false;
+        $scope.changeImg= function() {
            toggled = !toggled;
            if(toggled){
                $scope.logo="images\\shortLogo.png";
            }else{
                $scope.logo="images\\logo.png";
            }
-       };
+        };
 
-       $scope.sortColumn='mz';
-       $scope.reverseSort=false;
+        $scope.sortColumn='mz';
+        $scope.reverseSort=false;
 
-       $scope.sortData= function(column) {
+        $scope.sortData= function(column) {
            $scope.reverseSort=($scope.sortColumn==column) ? !$scope.reverseSort : false;
            $scope.sortColumn=column;
-       };
-       $scope.getSortClass= function(column) {
+        };
+        $scope.getSortClass= function(column) {
            if($scope.sortColumn==column){
               return  $scope.reverseSort ? 'sort_desc' : 'sort_asc';
            }
            return 'sortable';
-       };
-       $scope.downloadCsv= function() {
+        };
+        $scope.downloadCsv= function() {
            $('#dataTable').tableExport({type:'csv'});
-       };
-       // CSV format
-       $scope.downloadExcel= function() {
+        };
+        // CSV format
+        $scope.downloadExcel= function() {
            $('#dataTable').tableExport({type:'excel'});
-       };
-       $scope.downloadJson= function() {
+        };
+        $scope.downloadJson= function() {
            $('#dataTable').tableExport({type:'json'});
-       };
+        };
 
-       $scope.removeAnnot= function() {
-           v.forEach(function(d){
+        $scope.removeAnnot= function() {
+           $scope.peaks.forEach(function(d){
                d.annot=[{
                    charge:0,
                    mass:0,
@@ -119,12 +118,17 @@
        };
 
 
-       $scope.refresh= function() {
+        $scope.refresh= function() {
            $scope.peaks=$scope.unfiltered;//remove this if you don't want to update when spectra has zoom
            $scope.sortColumn='mz';
            $scope.reverseSort=false;
            $scope.annotFilter=undefined;
 
+        };
+       $scope.reset= function() {
+           $scope.peaks=angular.copy($scope.original);
+           $scope.unfiltered=$scope.peaks;
+           $scope.refresh();
        };
 
        // Toggle the side navigation
@@ -171,10 +175,6 @@
            }, 1000, 'easeInOutExpo');
            e.preventDefault();
        });
-
-
-
-
 
    }]);
 
