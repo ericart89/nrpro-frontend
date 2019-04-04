@@ -95,5 +95,31 @@
             templateUrl: 'dashboard/modal-template.html'
         }
     });
+    app.directive ("hlFrag", function () {
+
+        return{
+            restrict:'EA',
+            scope:{
+                targets:"="
+            },
+
+            link:  function (scope, element) {
+
+                element.on("mouseover",  function () {
+                    $("molecule").find(".node").each(function(){
+                        var node=$(this);
+                        scope.targets.forEach(function(d) {
+                            if(node.hasClass(d)){
+                                node.find("text").addClass("hlregion");
+                                return false;
+                            }
+                        });
+                    });
+                }).on("mouseleave",  function () {
+                    $("molecule").find(".node text").removeClass("hlregion");
+                });
+            }
+        }
+    });
 
 })();

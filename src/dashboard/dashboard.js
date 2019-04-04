@@ -4,19 +4,28 @@
 
    app.config(function($routeProvider) {
             $routeProvider
+
                 .when('/', {
+                    templateUrl: 'dashboard/form.html',
+                    controller:"formController"
+                })
+                .when('/results', {
                     templateUrl : 'dashboard/dashboard.html',
                     controller:"dashboardController",
                     resolve:{
-                        resp: function(TestSpectrumService){
-                            return TestSpectrumService.getSpectrumTest();
+                        resp: function(SpectrumService){
+                            return SpectrumService.getAnnotatedSpectra();
                         }
+                            /*resp: function(TestSpectrumService){
+                               return TestSpectrumService.getSpectrumTest();}  }*/
                     }
                 })
                 .otherwise({ redirectTo: '/' });
-        });
+   });
 
    app.controller('dashboardController', ["$scope", "resp", function dashboardController($scope, resp){
+       console.log("iihih");
+       console.log(resp);
 
        $scope.annotFilter=undefined;
 
@@ -31,17 +40,27 @@
             var expMz=+d.mz;
             var annot=[];
             var hasAnnot=true;
+
             d.annotations.forEach(function(d){
                 if(d.fragmentAnnotation != null){
                     var charge=d.fragmentAnnotation.charge;
                     var tMz=+d.fragmentAnnotation.theoreticalMz;
+                    var fragLabels=[];
+
+                    d.fragmentAnnotation.nrpFragment.allMonomerNode.forEach(function(f){
+                        fragLabels.push("f"+f.index);
+                    });
+                    var a=d.fragmentAnnotation.nrpFragment.annotation.replace(/(\d)/g,"<sub>"+"$1"+"</sub>");
+
                     annot.push({
                         charge:charge,
                         mass:d.fragmentAnnotation.theoreticalMass,
                         mzdiff:((((expMz*charge)-(tMz*charge))/(tMz*charge))* Math.pow(10,6)),
-                        annot:"-",
+                        annot:a,
+                        fragLabels:fragLabels,
                         nl:"-"//d.fragmentAnnotation.neutralLoss
                     });
+
                 }else{
                     hasAnnot=false;
                     annot.push({
@@ -49,6 +68,7 @@
                         mass:0,
                         mzdiff:0,
                         annot:"-",
+                        fragLabels:[],
                         nl:"-"
                     });
                 }
@@ -130,6 +150,12 @@
            $scope.unfiltered=$scope.peaks;
            $scope.refresh();
        };
+       $scope.reset= function() {
+           $scope.peaks=angular.copy($scope.original);
+           $scope.unfiltered=$scope.peaks;
+           $scope.refresh();
+       };
+
 
        // Toggle the side navigation
        $("#sidebarToggle, #sidebarToggleTop").on('click', function(e) {
@@ -149,5 +175,11 @@
 
 
    }]);
+    app.filter('safeHtml', ["$sce", function safeHtml ($sce) {
+        return function (val) {
+            return $sce.trustAsHtml(val);
+        };
+    }]);
+
 
 })();

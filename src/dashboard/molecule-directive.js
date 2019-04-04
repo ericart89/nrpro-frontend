@@ -65,6 +65,7 @@
                             'fixed': true,
                             'res':d.residueIdx,
                             'monName':d.monName,
+                            'matchIdx':d.matchIdx,
                             'labelRes': "NA"
                         }
 
@@ -124,7 +125,7 @@
                         .data(nodes)
                         .enter().append("g")
                         .attr("class", function (d) {
-                            return "node "+d.monName+d.res
+                            return "node f"+d.matchIdx;
                         })
                         .call(drag);
 

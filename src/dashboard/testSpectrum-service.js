@@ -4,7 +4,6 @@
     TestSpectrumService.$inject = ['$http'];
     function TestSpectrumService($http) {
         var service = this;
-
         service.getSpectrumTest = function () {
             return $http({
                 method: "GET",

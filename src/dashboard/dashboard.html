@@ -239,8 +239,7 @@
                   </thead>
 
                   <tbody  ng-repeat="p in peaks | orderBy:sortColumn:reverseSort | filter:searchText | filter:{hasAnnot:annotFilter}" >
-                    <tr> <!--ng-repeat-start-->
-
+                    <tr hl-frag targets="p.annot[0].fragLabels"> <!--ng-repeat-start-->
                       <td class="details-control">
                         <i class="fa fa-plus-square icon-blue" aria-hidden="true" ng-if="p.annot.length>1"></i>
                       </td>
@@ -249,22 +248,20 @@
                       <td>{{p.annot[0].charge}}</td>
                       <td>{{p.annot[0].mass | number:4}}</td>
                       <td>{{p.annot[0].mzdiff | number:1}}</td>
-                      <td>{{p.annot[0].annot}}</td>
+                      <td ng-bind-html="p.annot[0].annot | safeHtml"></td>
                       <td>{{p.annot[0].nl}}</td>
                       <td class="text-center">
                         <i add-row data="p" class="fas fa-check-circle icon-green"></i>
                         <i edit-row class="fas fa-edit icon-blue"></i>
                       </td>
-
                     </tr>
 
-                    <tr class="extraAnnot" ng-repeat="a in p.annot.slice(1,annot.length)">
+                    <tr hl-frag targets="a.fragLabels" class="extraAnnot" ng-repeat="a in p.annot.slice(1,annot.length)">
                       <td colspan="3"></td>
-
                       <td>{{a.charge}}</td>
                       <td>{{a.mass.toFixed(4)}}</td>
                       <td>{{a.mzdiff.toFixed(1)}}</td>
-                      <td>{{a.annot}}</td>
+                      <td ng-bind-html="a.annot | safeHtml"></td>
                       <td>{{a.nl}}</td>
                     </tr>
                   </tbody>
