@@ -1,0 +1,19 @@
+/**
+ * Created by ericart on 01/03/2017.
+ */
+(function () {
+    'use strict';
+    angular.module('dashboard').service('ResultsService', ResultsService);
+    ResultsService.$inject = ['$http'];
+    function ResultsService($http) {
+        var service = this;
+        service.getAnnotatedSpectra = function (requestId) {
+            return $http({
+                method: "GET",
+                url: ("http://localhost:8080/nrpro_webapp_war/webapi/Spectrum/request/"+requestId),
+            });
+
+        };
+        return service;
+    }
+})();

@@ -12,7 +12,14 @@
             scope: { data: '='},
             link:  function (scope, element) {
 
-                    var data=scope.data;
+                scope.$watch('data', function(newVal) {
+                    if(newVal) {
+                        var data=scope.data;
+                        renderMolecule(data);
+                    }
+                }, true);
+                function renderMolecule(data) {
+                    //var data=scope.data;
                     var color = d3.scale.category10();
 
                     var width = "100%";
@@ -26,7 +33,7 @@
                         .attr("width", width)
                         .attr("height", height)
                         .append("g")
-                        .attr("transform", "translate(5%,5%)")
+                       // .attr("transform", function(d) { return "translate(5%,5%)"; })
                         .call(zoom);
 
                     var rect = svg.append("rect")
@@ -228,8 +235,7 @@
 
 
                     d3.selectAll('.btn-zoom').on('click', zoomClick);
-
-
+                }
 
             }
         }

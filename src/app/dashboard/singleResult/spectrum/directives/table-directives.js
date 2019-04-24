@@ -92,7 +92,7 @@
                 callback:"&",
                 message:"@"
             },
-            templateUrl: 'dashboard/modal-template.html'
+            templateUrl: 'app/dashboard/singleResult/modal-template.html'
         }
     });
     app.directive ("hlFrag", function () {
