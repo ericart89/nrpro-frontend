@@ -33,14 +33,18 @@
                         .attr("width", width)
                         .attr("height", height)
                         .append("g")
+                        .style("pointer-events", "all")
+                        .style("cursor", "grab")
+
                        // .attr("transform", function(d) { return "translate(5%,5%)"; })
                         .call(zoom);
+
 
                     var rect = svg.append("rect")
                         .attr("width", width)
                         .attr("height", height)
-                        .style("fill", "none")
-                        .style("pointer-events", "all");
+                        .style("fill", "none");
+
 
                     var container = svg.append("g");
 
@@ -49,6 +53,13 @@
 
                     var drag = force.drag()
                         .on("dragstart", dragstarted);
+
+
+                    var dragLabel = d3.behavior.drag()
+                        .origin(function(d) { return d; })
+                        .on("dragstart", dragLabstarted)
+                        .on("drag", dragged)
+                        .on("dragend", dragended);
 
                     var graph=data.nrproCompound.atomicGraph;
 
@@ -72,6 +83,7 @@
                             'fixed': true,
                             'res':d.residueIdx,
                             'monName':d.monName,
+                            'monIdx':d.monIdx,
                             'matchIdx':d.matchIdx,
                             'labelRes': "NA"
                         }
@@ -80,8 +92,8 @@
 
                     var xMed = d3.median(nodes, function(d) { return d.x; });
                     var yMed = d3.median(nodes, function(d) { return d.y; });
-
-                    var groups = d3.nest().key(function(d) { return d.res; }).entries(nodes);
+                    var labelsData=[];
+                    var groups = d3.nest().key(function(d) { return d.monIdx; }).entries(nodes);
 
                     groups.forEach(function (d) {
                         var monomerPoints=[];
@@ -92,7 +104,22 @@
                         });
 
                         var selectedNode=d.values[monomerPoints.indexOf(d3.max(monomerPoints))];
-                        selectedNode.labelRes = xMed - selectedNode.x > 0 ? "end" : "start";
+                        //selectedNode.labelRes = xMed - selectedNode.x > 0 ? "end" : "start";
+                        var position = xMed - selectedNode.x > 0 ? "end" : "start";
+                        var x= position=="end" ? selectedNode.x-12 :  selectedNode.x+12;
+                        var y= yMed - selectedNode.y > 0 ? selectedNode.y-10 :  selectedNode.y+10;
+
+                        labelsData.push({
+                            'x' :x,
+                            'y' :y,
+                            'position': position,
+                            'monName':selectedNode.monName,
+                            'monIdx':selectedNode.monIdx,
+                            'res':selectedNode.res
+
+
+                        })
+
                     });
 
                     var groupPath = function(d) {
@@ -150,17 +177,44 @@
                             return color(d.res)
                         });
 
-                    node.filter(function(d){ return d.labelRes !="NA"; }).append("text")
-                        .attr("dx", function (d) {
-                            return d.labelRes == "end" ? "-10px" : "10px";
+                    var label = container.selectAll(".label")
+                        .data(labelsData)
+                        .enter().append("text")
+                        .attr("class", function (d) {
+                            return "label m"+d.monIdx;
                         })
-                        .attr("dy", ".35em")
-                        .style("font-size","10px")
-                        .attr("text-anchor", function (d) { return d.labelRes;})
+                        .attr("x", function (d) {return d.x;})
+                        .attr("y", function (d) { return d.y})
+                        .attr("text-anchor", function (d) { return d.position;})
+                        .call(dragLabel);
+
+                    label.append("tspan")
+                        //.attr("dy", "1.5em")
+                        //.style("font-weight",900)
+                        .text(function (d) {
+                            return d.monIdx;
+                        });
+
+                    label.append("tspan")
+                        .attr("dx", function (d) {return d.monIdx<10 ? "-13px" : "-16.5"})
+                        .attr("dy", "3.5px")
+                        .style("opacity",0.3)
+                        .style("font-size","1.6em")
+                        .style("font-weight",900)
+                        .style("font-family", "\'Font Awesome 5 Free\'")
                         .style("fill", function(d) {
                             return color(d.res)
                         })
-                        .text(function(d) { return d.monName; });
+                        .text(function(d) { return '\uf111'});
+                    label.append("tspan")
+                        .attr("dx", "2px")
+                        .attr("dy", "-3.5px")
+                        .style("fill", "#7b7d8c")
+                        .style("font-weight",900)
+                        .text(function (d) {
+                            return d.monName
+                        });
+
 
                     container.style("opacity", 1e-6)
                         .transition()
@@ -175,14 +229,28 @@
                             .attr("y2", function(d) { return d.target.y; });
 
                         node.attr("transform", function(d) { return "translate(" + d.x + "," + d.y + ")"; });
-
-
                     }
 
+
+                    function dragLabstarted(d) {
+                        d3.event.sourceEvent.stopPropagation();
+                    }
+
+                    function dragged(d) {
+                        var elem = d3.select(this);
+                        elem.attr('x', +elem.attr('x') + d3.event.dx);
+                        elem.attr('y', +elem.attr('y') + d3.event.dy);
+                    }
+
+                    function dragended(d) {}
+
                     function dragstarted(d) {
+
                         d3.event.sourceEvent.stopPropagation();
                         d3.select(this).classed("dragging", true);
                     }
+
+
 
                     function zoomed() {
                         container.attr("transform",

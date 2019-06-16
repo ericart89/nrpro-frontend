@@ -14,8 +14,20 @@
                     for(i = 0; i < data[key].length; i++){
                         fd.append(key, data[key][i]);
                     }
+                }else if(key=="neutrallosses"){
+                  //console.log(data[key]);
+                    var nlArray= data[key];
+                    if(nlArray.length!=0){
+                        for(var n in data[key]){
+                            if(data[key][n])
+                                fd.append(key, n);
+                        }
+                    }else{
+                        fd.append(key, null);
+                    }
+                }else{
+                    fd.append(key, data[key]);
                 }
-                fd.append(key, data[key]);
             }
             return fd;
         };

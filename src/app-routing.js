@@ -14,10 +14,12 @@
                     templateUrl : 'app/dashboard/dashboard.html',
                     controller:"dashboardController",
                     redirectTo: 'results.query',
+
+
                     resolve:{
-                        resp: function(ResultsService,$stateParams){
-                           return ResultsService.getAnnotatedSpectra($stateParams.requestId);
-                        }
+                        resp:['ResultsService','$stateParams' ,function(ResultsService,$stateParams){
+                            return ResultsService.getAnnotatedSpectra($stateParams.requestId);
+                        }]
                     }
                 })
                 .state('results.query', {//results

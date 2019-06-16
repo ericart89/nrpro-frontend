@@ -7,7 +7,7 @@
     SpectrumService.$inject = ['$http','$state'];
     function SpectrumService($http,$state) {
         var service = this;
-        service.getAnnotatedSpectra = function (formData) {
+        service.getAnnotatedSpectra = function (formData,$scope) {
             $http({
                 method: "POST",
                 url: ("http://localhost:8080/nrpro_webapp_war/webapi/Spectrum"),
@@ -17,7 +17,13 @@
 
             }).then(function(response) {
                 $state.go('results',{requestId:response.data.requestId});//can give parameters too
+            },function errorCallback(response) {
+                $scope.isLoading=false;
+                $scope.serverError=true;
+                console.log("There was an error with the server");
             });
+
         };
     }
 })();
+

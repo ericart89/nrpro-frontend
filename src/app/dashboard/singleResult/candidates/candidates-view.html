@@ -7,16 +7,18 @@
             <thead>
             <tr>
                 <th>Compound name</th>
+                <th>Monoisotopic mass</th>
+                <th>Formula</th>
                 <th>Score</th>
             </tr>
             </thead>
-            <tr ng-repeat="candidate in mapResults.get(currentFile)" ui-sref='results.file.id({"id": candidate.spectraId})' > <!--ng-repeat-start-->
-                <td>{{candidate.candidateName}}</td><!--rowspan={{p.annot.length}}-->
+
+            <tr ng-repeat="candidate in mapResults.get(currentFile)" ui-sref='results.file({"id": candidate.spectraId})' > <!--ng-repeat-start-->
+                <td>{{candidate.candidate.name}}</td><!--rowspan={{p.annot.length}}-->
+                <td>{{candidate.candidate.monoisotopicMass}}</td>
+                <td ng-bind-html="candidate.candidate.formula | safeHtml"></td>
                 <td>{{candidate.score}}</td><!--rowspan={{p.annot.length}}-->
             </tr>
         </table>
     </div>
 </div>
-
-
-

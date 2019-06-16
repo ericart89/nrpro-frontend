@@ -6,7 +6,8 @@
 
     var app=angular.module('dashboard');
 
-    app.directive('detailsControl', function () {
+    app.directive('detailsControl',detailsControl);
+     function detailsControl () {
         return{
             restrict:'C',
             link:  function (scope, element) {
@@ -29,8 +30,10 @@
                 });
             }
         }
-    });
-    app.directive('addRow', function () {
+    }
+
+    app.directive('addRow',addRow);
+    function addRow () {
         return{
             restrict:'A',
             scope:{
@@ -68,9 +71,10 @@
                 });
             }
         }
-    });
+    }
 
-    app.directive('editRow', function () {
+    app.directive('editRow',editRow);
+    function editRow() {
         return{
             restrict:'A',
             link:  function (scope, element) {
@@ -83,19 +87,23 @@
                 });
             }
         }
-    });
+    }
 
-    app.directive('nrproModal', function () {
+    app.directive('nrproModal',nrproModal);
+    function nrproModal () {
         return{
             restrict:'EA',
             scope:{
                 callback:"&",
                 message:"@"
             },
-            templateUrl: 'app/dashboard/singleResult/modal-template.html'
+            templateUrl: 'app/dashboard/singleResult/spectrum/modal-template.html'
         }
-    });
-    app.directive ("hlFrag", function () {
+    }
+
+    app.directive("hlFrag",hlFrag);
+    hlFrag.$inject = ["HighlightService"];
+    function hlFrag (HighlightService) {
 
         return{
             restrict:'EA',
@@ -104,22 +112,13 @@
             },
 
             link:  function (scope, element) {
-
                 element.on("mouseover",  function () {
-                    $("molecule").find(".node").each(function(){
-                        var node=$(this);
-                        scope.targets.forEach(function(d) {
-                            if(node.hasClass(d)){
-                                node.find("text").addClass("hlregion");
-                                return false;
-                            }
-                        });
-                    });
+                    HighlightService.highlightMol(scope.targets);
                 }).on("mouseleave",  function () {
-                    $("molecule").find(".node text").removeClass("hlregion");
+                    HighlightService.removeHighlight();
                 });
             }
         }
-    });
+    }
 
 })();

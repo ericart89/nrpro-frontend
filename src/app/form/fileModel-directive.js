@@ -5,7 +5,7 @@
     'use strict';
     var app=angular.module('dashboard');
 
-    app.directive('fileModel', function ($parse) {
+    app.directive('fileModel', ['$parse',function ($parse) {
         return{
             restrict: "A",
             link: function (scope, element, attrs) {
@@ -20,8 +20,7 @@
                 })
             }
         }
-    });
+    }]);
 })();
-
 
 

@@ -2,20 +2,24 @@
     'use strict';
     var app=angular.module('dashboard');
 
-    app.directive('spectrum', function () {
+    app.directive('spectrum',spectrum);
+    spectrum.$inject = ["HighlightService"];
+    function spectrum(HighlightService) {
 
     return{
         restrict:'E',
-        scope: { data: '='},
+        scope: {
+            data: '=',
+            updateView: '@'
+
+        },
         link:  function (scope, element) {
             var data;
 
-            scope.$watch('data', function(newVal) {
+            scope.$watch('updateView', function(newVal) {
                 if(newVal) {
-
                     data=scope.data;
                     renderSpectrum(data);
-
                 }
             }, true);
 
@@ -23,11 +27,11 @@
            function renderSpectrum(data) {
 
                var padding="0.75rem";
-               var margin = {top: 20, right: 22, bottom: 100, left: 40},
-                   margin2 = {top: 260, right: 22, bottom: 30, left: 40},
+               var margin = {top: 90, right: 22, bottom: 75, left: 40},
+                   margin2 = {top: 340, right: 22, bottom: 20, left: 40},
                    width = 750 - margin.left - margin.right,
-                   height = 340 - margin.top - margin.bottom,
-                   height2 = 340 - margin2.top - margin2.bottom;
+                   height = 400 - margin.top - margin.bottom,
+                   height2 = 400 - margin2.top - margin2.bottom;
                var fullHeight=height + margin.top + margin.bottom,
                    fullWidth=width + margin.left + margin.right;
 
@@ -55,7 +59,7 @@
                var svg = d3.select(element[0]).append("svg")
                    .attr("width","100%")
                    .attr("height", height + margin.top + margin.bottom)
-                   .style("padding", padding)
+                   //.style("padding", padding)
                    .attr("preserveAspectRatio", "none")
                    .attr("viewBox", "0 0 " + fullWidth+ " " +  fullHeight);
 
@@ -148,7 +152,7 @@
                function updateScale(data)
                {
 
-                   var tickScale = d3.scale.pow().range([data.length / 10, 0]).domain([data.length, 0]).exponent(.5)
+                   var tickScale = d3.scale.pow().range([data.length / 10, 0]).domain([data.length, 0]).exponent(.5);
 
                    var brushValue = brush.extent()[1] - brush.extent()[0];
                    if(brushValue === 0){
@@ -189,37 +193,55 @@
                            }
                        }).style("fill",function (d) {return d.hasAnnot ? "steelblue" : "black"});
 
-                   focus.selectAll('.barLabel')
-                       .data(data)
-                       .attr('x', function (d) {
-                           var xPos = x(d.mz)-12;
-                           return xPos;
+
+                   focus.selectAll('.barLabelGroup').data(data)
+                        .selectAll('.barLabel')
+                       .data(function (d) {
+                           return d.spectraAnnot;
                        })
-                       .attr('y', function (d) {
-                           return y(d.perci)-2;
-                       }).text(function (d, e) {
-                       if (y(d.perci) < 175) {
-                           return Math.round(d.mz * 100) / 100;
-                       }
-                       else
-                           return "";
-                   });
+                       .attr('x', function (d,i,j) {
+                           return x(data[j].mz)-17;
+                       })
+                       .attr('y', function (d,i,j) {
+                           return y(data[j].perci)-3-(i*15);
+
+                       })
+                       .text(function (d,i,j) {
+                           if (y(data[j].perci) < 175) {
+                               return d;//Math.round(d.mz * 100) / 100;
+                           } else {return "";}
+                       })
+                       .on('mouseover',function (d,i,j) {
+                           if(i!=0){
+                               d3.select(this).style("font-weight","bold");
+                               if(data[j].hasAnnot){
+                                   if(i<=data[j].spectraAnnot.length-1){
+                                       HighlightService.highlightMol(data[j].annot[i-1]);
+                                   }
+                               }
+                           }
+                       })
+                       .on('mouseleave',function () {
+                           d3.select(this).style("font-weight",100);
+                           HighlightService.removeHighlight();
+                       });
 
                }
 
                function exit(data)
                {
-                   var bars =  focus.selectAll('.bar').data(data);
-                   bars.exit().remove();
-                   focus.selectAll('.barLabel').data(data).exit().remove()
-
+                   focus.selectAll('.bar').data(data).exit().remove();
+                   var barlabG=focus.selectAll('.barLabelGroup').data(data);
+                    barlabG.selectAll('.barLabel').data(function (d) {
+                       return d.spectraAnnot;
+                   }).exit().remove();
+                   barlabG.exit().remove();
                }
 
                function enter(data)
                {
                    x.domain(data.map(function(d){ return d.mz}));
                    y.domain([0, d3.max(data, function(d) { return d.perci;})]);
-
 
                    var bars =  focus.selectAll('.bar')
                        .data(data);
@@ -246,33 +268,49 @@
 
                                    return d.mz;
                                }
-                           }).style("fill",function (d) {return d.hasAnnot ? "steelblue" : "black"});
+                           })
+                       .style("fill",function (d) {return d.hasAnnot ? "steelblue" : "black"});
 
-                   bars.enter().append("text")
-                       .classed("barLabel",true)
-                       .attr('x', function (d) {
-                           var xPos = x(d.mz)-12;
-                           return xPos;
+
+                   var barlabG=focus.selectAll('.barLabelGroup').data(data).enter().append("g").classed('barLabelGroup', true);
+                   barlabG.selectAll('.barLabel')
+                       .data(function (d) {
+                           return d.spectraAnnot;
+                       }).enter()
+                       .append("text")
+                       .classed('barLabel', true)
+                       .attr('x', function (d,i,j) {
+                           return x(data[j].mz)-17;
                        })
-                       .attr('y', function (d) {
-                           return y(d.perci)-2;
-                       }).text(function (d, e) {
-                       if (y(d.perci) < 175) {
+                       .attr('y', function (d,i,j) {
+                           return y(data[j].perci)-3-(i*15);
 
-                           return Math.round(d.mz * 100) / 100;
-                       }
-                       else
-                           return "";
-                   });
+                       })
+                       .text(function (d,i,j) {
+                           if (y(data[j].perci) < 175) {
+                               return d;
+                           }else{return "";}
+                            }
+                        )
+                       .on('mouseover',function (d,i,j) {
+                           if(i!=0){
+                               d3.select(this).style("font-weight","bold");
+                               if(data[j].hasAnnot){
+                                   if(i<=data[j].spectraAnnot.length-1){
+                                       HighlightService.highlightMol(data[j].annot[i-1]);
+                                   }
+                               }
+                           }
+                       })
+                       .on('mouseleave',function () {
+                           d3.select(this).style("font-weight",100);
+                           HighlightService.removeHighlight();
+                       });
+
                }
-
-           };
-
-
-
-
+           }
 
         }
     };
-});
+}
 })();

@@ -30,7 +30,8 @@
         </a>
         <div id="collapseTwo" class="collapse" aria-labelledby="headingTwo" data-parent="#accordionSidebar">
           <div class="bg-white py-2 collapse-inner rounded" >
-            <a class="collapse-item" ng-repeat="f in files" ui-sref='results.file({file:f,id:mapResults.get(f)[0].spectraId})' >{{f}}</a>
+            <a class="collapse-item" ng-repeat="f in files" ng-class="mapResults.get(f)[0].spectraId==null ? 'disabled': '' "
+               ui-sref="{{mapResults.get(f)[0].spectraId!=null ? 'results.file({file:f,id:mapResults.get(f)[0].spectraId})' : '.'}}">{{f}}</a>
           </div>
         </div>
       </li>

@@ -33,20 +33,24 @@
                                         <div class="form-group">
                                             <label>Neutral losses</label>
                                             <div class="custom-control custom-checkbox small">
-                                                <input type="checkbox" class="custom-control-input" id="waterLoss">
-                                                <label class="custom-control-label" for="waterLoss">Water loss</label>
+                                                <input type="checkbox" class="custom-control-input" id="waterloss" ng-model="spectra.neutrallosses.water">
+                                                <label class="custom-control-label" for="waterloss">Water loss</label>
+
                                             </div>
                                             <div class="custom-control custom-checkbox small">
-                                                <input type="checkbox" class="custom-control-input" id="ammoniaLoss">
-                                                <label class="custom-control-label" for="ammoniaLoss">Ammonia loss</label>
+                                                <input type="checkbox" class="custom-control-input" id="ammonialoss" ng-model="spectra.neutrallosses.ammonia">
+                                                <label class="custom-control-label" for="ammonialoss">Ammonia loss</label>
+
                                             </div>
                                             <div class="custom-control custom-checkbox small">
-                                                <input type="checkbox" class="custom-control-input" id="coLoss">
-                                                <label class="custom-control-label" for="coLoss">CO loss</label>
+                                                <input type="checkbox" class="custom-control-input" id="coloss" ng-model="spectra.neutrallosses.co">
+                                                <label class="custom-control-label" for="coloss">CO loss</label>
+
                                             </div>
                                             <div class="custom-control custom-checkbox small">
-                                                <input type="checkbox" class="custom-control-input" id="c2h4Loss">
-                                                <label class="custom-control-label" for="c2h4Loss">C<sub>2</sub>H<sub>4</sub> loss</label>
+                                                <input type="checkbox" class="custom-control-input" id="c2h4loss" ng-model="spectra.neutrallosses.c2h4">
+                                                <label class="custom-control-label" for="c2h4loss">C<sub>2</sub>H<sub>4</sub> loss</label>
+
                                             </div>
                                         </div>
 
@@ -61,6 +65,11 @@
                                             <i class="fa fa-spinner fa-pulse fa-2x fa-fw"></i>
                                             <span class="sr-only">Loading...</span>
                                         </div>
+
+                                        <div class="alert alert-danger" role="alert" ng-style="{'visibility': serverError ? 'visible' : 'hidden'}">
+                                           Error in the submission. Please check the <a href="#" class="alert-link">format</a> of your inputs.
+                                        </div>
+
                                     </form>
                                     <hr>
                                     <div class="text-center">

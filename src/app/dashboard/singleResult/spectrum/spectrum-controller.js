@@ -7,44 +7,73 @@
     spectraController.$inject = ["$scope", "resp", "$stateParams","SingleSpectrumService"];
     function spectraController($scope, resp,$stateParams,SingleSpectrumService) {
         $scope.isLoading=true;
-        SingleSpectrumService.getSingleSpectrum($stateParams.id).then(function (resp) {
-                $scope.data=resp.data;
 
+
+        SingleSpectrumService.getSingleSpectrum($stateParams.id).then(function (resp) {
+
+                $scope.data=resp.data;
+                $scope.isNewView=true;
+
+                //console.log($scope.data);
                 //$stateParams.id
                 $scope.annotFilter=undefined;
 
+                function toUnicode(annot) {
+                    var UCEnum = {
+                        A: "\u2090",
+                        E: "\u2091",
+                        T: "\u209c"
+                    };
+                    "K(A)".replace(/\((.)\)/g,UCEnum[RegExp.$1]);
+                    var unicode= annot.replace(/\((.)\)/g,UCEnum[RegExp.$1]);
+                    return unicode.toLowerCase();
+                }
+
 
                 var peaksData = resp.data;
+
                 var peaks = [];
 
                 var maxI = d3.max(peaksData.peaks, function (d) {
                     return +d.i;
                 });
+
                 peaksData.peaks.forEach(function (d) {
                     var expMz=+d.mz;
                     var annot=[];
                     var hasAnnot=true;
-
+                    var spectraAnnot=[];
+                    spectraAnnot.push(Math.round(+d.mz * 100) / 100);
                     d.annotations.forEach(function(d){
                         if(d.fragmentAnnotation != null){
                             var charge=d.fragmentAnnotation.charge;
                             var tMz=+d.fragmentAnnotation.theoreticalMz;
                             var fragLabels=[];
-
-                            d.fragmentAnnotation.nrpFragment.allMonomerNode.forEach(function(f){
-                                fragLabels.push("f"+f.index);
+                            var monLabels=[];
+                            //console.log(d.fragmentAnnotation.annotation);
+                            d.fragmentAnnotation.monomerNodeIdxs.forEach(function(idx){
+                                fragLabels.push("f"+idx);
                             });
-                            var a=d.fragmentAnnotation.nrpFragment.annotation.replace(/(\d)/g,"<sub>"+"$1"+"</sub>");
-
+                            var a =d.fragmentAnnotation.annotation;
+                            a.monomerIdxs.forEach(function (d) {
+                                if(d!=0){
+                                    monLabels.push("m"+d);
+                                }
+                            });
+                            if(a.ionAnnot!=null){
+                                a.ionAnnot=toUnicode(a.ionAnnot);
+                                spectraAnnot.push("["+a.condensed+"]".concat(a.ionAnnot));
+                            }
                             annot.push({
                                 charge:charge,
                                 mass:d.fragmentAnnotation.theoreticalMass,
                                 mzdiff:((((expMz*charge)-(tMz*charge))/(tMz*charge))* Math.pow(10,6)),
                                 annot:a,
                                 fragLabels:fragLabels,
-                                nl:"-"//d.fragmentAnnotation.neutralLoss
-                            });
+                                monLabels:monLabels,
+                                nl:d.fragmentAnnotation.neutralLoss,//d.fragmentAnnotation.neutralLoss
 
+                            });
                         }else{
                             hasAnnot=false;
                             annot.push({
@@ -53,17 +82,19 @@
                                 mzdiff:0,
                                 annot:"-",
                                 fragLabels:[],
+                                monLabels:[],
                                 nl:"-"
                             });
                         }
-                    });
 
+                    });
                     peaks.push({
                         mz: d.mz,
                         i: d.i,
                         perci: (+d.i) / (maxI / 100),
                         annot:annot,
-                        hasAnnot:hasAnnot
+                        spectraAnnot:spectraAnnot,
+                        hasAnnot:hasAnnot,
 
                     });
 

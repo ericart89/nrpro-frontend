@@ -11,7 +11,7 @@
 
     <!-- Page Heading -->
     <div class="d-sm-flex align-items-center justify-content-between mb-4 mt-4">
-        <h1 class="h3 mb-0 text-gray-800">Cyclosporin</h1>
+        <h1 class="h3 mb-0 text-gray-800 text-capitalize">{{data.nrproCompound.name}}</h1>
         <a href="#" class="d-none d-sm-inline-block btn btn-sm btn-primary shadow-sm"><i class="fas fa-download fa-sm text-white-50"></i> Generate Report</a>
     </div>
 
@@ -24,22 +24,21 @@
                 <!-- Card Header - Dropdown -->
                 <div class="card-header py-3 d-flex flex-row align-items-center justify-content-between">
                     <h6 class="m-0 font-weight-bold text-primary">Molecular structure</h6>
-                    <!-- put a -->
-                    <i class="fa fa-plus btn-zoom"  id="zoom_in"></i>
-                    <i class="fa fa-minus btn-zoom" id="zoom_out"></i>
+                    <form class="form-inline">
+                        <i class="fas fa-search-plus btn-zoom mr-2 icon-gray"  id="zoom_in"></i>
+                        <i class="fas fa-search-minus btn-zoom mr-4 icon-gray" id="zoom_out"></i>
 
-                    <div class="dropdown no-arrow">
-                        <a class="dropdown-toggle" role="button" id="dropdownMenuLink1" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                            <i class="fas fa-ellipsis-v fa-sm fa-fw text-gray-400"></i>
-                        </a>
-                        <div class="dropdown-menu dropdown-menu-right shadow animated--fade-in" aria-labelledby="dropdownMenuLink1">
-                            <div class="dropdown-header">Dropdown Header:</div>
-                            <a class="dropdown-item">Action</a>
-                            <a class="dropdown-item">Another action</a>
-                            <div class="dropdown-divider"></div>
-                            <a class="dropdown-item">Something else here</a>
+                        <div class="btn-group" role="group">
+                            <button id="btnGroupDrop3" type="button" class="btn btn-sm btn-secondary dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                <i class="fa fa-download"></i>
+                            </button>
+                            <div class="dropdown-menu" aria-labelledby="btnGroupDrop1">
+                                <a class="dropdown-item">SVG</a>
+                                <a class="dropdown-item">PNG</a>
+                                <a class="dropdown-item">JPG</a>
+                            </div>
                         </div>
-                    </div>
+                    </form>
                 </div>
                 <!-- Card Body -->
                 <div class="card-body" id="mol">
@@ -57,24 +56,28 @@
                 <!-- Card Header - Dropdown -->
                 <div class="card-header py-3 d-flex flex-row align-items-center justify-content-between">
                     <h6 class="m-0 font-weight-bold text-primary">Spectrum</h6>
-                    <div class="dropdown no-arrow">
-                        <a class="dropdown-toggle" role="button" id="dropdownMenuLink2" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                            <i class="fas fa-ellipsis-v fa-sm fa-fw text-gray-400"></i>
-                        </a>
-                        <div class="dropdown-menu dropdown-menu-right shadow animated--fade-in" aria-labelledby="dropdownMenuLink2">
-                            <div class="dropdown-header">Dropdown Header:</div>
-                            <a class="dropdown-item" >Action</a>
-                            <a class="dropdown-item" >Another action</a>
-                            <div class="dropdown-divider"></div>
-                            <a class="dropdown-item">Something else here</a>
+                    <form class="form-inline">
+                        <i class="fas fa-tags icon-gray"></i>
+                        <i class="fas fa-sync-alt icon-gray ml-2 mr-4"></i>
+                        <div class="btn-group" role="group">
+                            <button id="btnGroupDrop2" type="button" class="btn btn-sm btn-secondary dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                <i class="fa fa-download"></i>
+                            </button>
+                            <div class="dropdown-menu" aria-labelledby="btnGroupDrop1">
+                                <a class="dropdown-item">SVG</a>
+                                <a class="dropdown-item">PNG</a>
+                                <a class="dropdown-item">JPG</a>
+                            </div>
                         </div>
-                    </div>
+                    </form>
+
+
                 </div>
                 <!-- Card Body -->
                 <div class="card-body">
 
                     <div class="chart-area">
-                        <spectrum data="peaks">
+                        <spectrum data="peaks" update-view="isNewView">
                         </spectrum>
                     </div>
 
@@ -111,11 +114,9 @@
                 <input ng-model="searchText" class=" form-control form-control-sm mr-4" type="text" placeholder="Search">
 
                 <div class=" btn-group mr-2" role="group" aria-label="Button group with nested dropdown">
-
                     <button type="button" class="btn btn-sm btn-primary" ng-click="annotFilter=undefined" >All</button>
                     <button type="button" class="btn btn-sm btn-success" ng-click="annotFilter=true">Annotated</button>
                     <button type="button" class="btn btn-sm btn-warning" ng-click="annotFilter=false">Unannotated</button>
-
                 </div>
 
                 <div class="btn-group" role="group">
@@ -123,10 +124,9 @@
                         <i class="fa fa-download"></i>
                     </button>
                     <div class="dropdown-menu" aria-labelledby="btnGroupDrop1">
-                        <a class="dropdown-item" href="#" ng-click="downloadCsv()">CSV</a>
-                        <a class="dropdown-item" href="#" ng-click="downloadExcel()">XLS</a>
-                        <a class="dropdown-item" href="#" ng-click="downloadJson()">JSON</a>
-
+                        <a class="dropdown-item" ng-click="downloadCsv()">CSV</a>
+                        <a class="dropdown-item" ng-click="downloadExcel()">XLS</a>
+                        <a class="dropdown-item" ng-click="downloadJson()">JSON</a>
                     </div>
                 </div>
             </form>
@@ -139,10 +139,10 @@
 
                 <thead>
                 <tr>
-
                     <th></th>
                     <th ng-click="sortData('mz')" ng-class="getSortClass('mz')">m/z</th>
                     <th ng-click="sortData('i')" ng-class="getSortClass('i')">Intensity</th>
+                    <th ng-click="sortData('annot[0].annot.ionAnnot')" ng-class="getSortClass('annot[0].annot.ionAnnot')">Ion</th>
                     <th ng-click="sortData('annot[0].charge')" ng-class="getSortClass('annot[0].charge')">Charge</th>
                     <th ng-click="sortData('annot[0].mass')" ng-class="getSortClass('annot[0].mass')">Mass</th>
                     <th ng-click="sortData('annot[0].mzdiff')" ng-class="getSortClass('annot[0].mzdiff')">ppm</th>
@@ -150,20 +150,20 @@
                     <th>Neutral Losses</th>
                     <th ></th>
                 </tr>
-
                 </thead>
 
                 <tbody  ng-repeat="p in peaks | orderBy:sortColumn:reverseSort | filter:searchText | filter:{hasAnnot:annotFilter}" >
-                <tr hl-frag targets="p.annot[0].fragLabels"> <!--ng-repeat-start-->
+                <tr hl-frag targets="p.annot[0]"> <!--ng-repeat-start-->
                     <td class="details-control">
                         <i class="fa fa-plus-square icon-blue" aria-hidden="true" ng-if="p.annot.length>1"></i>
                     </td>
                     <td>{{p.mz | number:4}}</td><!--rowspan={{p.annot.length}}-->
                     <td>{{p.i | number:4}}</td><!--rowspan={{p.annot.length}}-->
+                    <td>{{p.annot[0].annot.ionAnnot}}</td><!--rowspan={{p.annot.length}}-->
                     <td>{{p.annot[0].charge}}</td>
                     <td>{{p.annot[0].mass | number:4}}</td>
                     <td>{{p.annot[0].mzdiff | number:1}}</td>
-                    <td ng-bind-html="p.annot[0].annot | safeHtml"></td>
+                    <td ng-bind-html="p.annot[0].annot.full | safeHtml"></td>
                     <td>{{p.annot[0].nl}}</td>
                     <td class="text-center">
                         <i add-row data="p" class="fas fa-check-circle icon-green"></i>
@@ -171,12 +171,13 @@
                     </td>
                 </tr>
 
-                <tr hl-frag targets="a.fragLabels" class="extraAnnot" ng-repeat="a in p.annot.slice(1,annot.length)">
+                <tr hl-frag targets="a" class="extraAnnot" ng-repeat="a in p.annot.slice(1,annot.length)">
                     <td colspan="3"></td>
+                    <td>{{a.annot.ionAnnot}}</td>
                     <td>{{a.charge}}</td>
                     <td>{{a.mass.toFixed(4)}}</td>
                     <td>{{a.mzdiff.toFixed(1)}}</td>
-                    <td ng-bind-html="a.annot | safeHtml"></td>
+                    <td ng-bind-html="a.annot.full | safeHtml"></td>
                     <td>{{a.nl}}</td>
                 </tr>
                 </tbody>
