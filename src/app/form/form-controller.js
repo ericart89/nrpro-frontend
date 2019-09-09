@@ -13,10 +13,21 @@
             tolerance:0.5,
             file:"g",
             neutrallosses:{
-                water: false,
-                ammonia: false,
-                co:false,
+                h2o: true,
+                nh3: true,
+                co:true,
                 c2h4:false
+            },
+            bonds:{
+                amino:true,
+                ester:true,
+                thioether:false,
+                glycosidic:false
+            },
+            ions:{
+                x_a:false,
+                y_b:true,
+                z_c:false
             }
         };
         $scope.sendFile = function(){

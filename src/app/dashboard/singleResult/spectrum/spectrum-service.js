@@ -1,6 +1,8 @@
 (function () {
     'use strict';
-    angular.module('dashboard').service('SingleSpectrumService', SingleSpectrumService);
+    var app=angular.module('dashboard');
+
+    app.service('SingleSpectrumService', SingleSpectrumService);
     SingleSpectrumService.$inject = ['$http'];
     function SingleSpectrumService($http) {
         var service = this;
@@ -13,5 +15,6 @@
         };
         return service;
     }
+
 
 })();

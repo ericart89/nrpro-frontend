@@ -30,27 +30,82 @@
                                                    id="inputMsmsTolerance" placeholder="± Da" ng-model="spectra.tolerance" >
                                             </div>
                                         </div>
+
+
+
+                                        <div class="form-group">
+                                            <label>Fragmentation bonds</label>
+                                            <div>
+                                                <div class="custom-control custom-checkbox small custom-control-inline">
+                                                    <input type="checkbox" class="custom-control-input" id="amide" ng-model="spectra.bonds.amino">
+                                                    <label class="custom-control-label" for="amide">Amide</label>
+
+                                                </div>
+                                                <div class="custom-control custom-checkbox small custom-control-inline">
+                                                    <input type="checkbox" class="custom-control-input" id="ester" ng-model="spectra.bonds.ester">
+                                                    <label class="custom-control-label" for="ester">Ester</label>
+
+                                                </div>
+                                                <div class="custom-control custom-checkbox small custom-control-inline">
+                                                    <input type="checkbox" class="custom-control-input" id="thioether" ng-model="spectra.bonds.thioether">
+                                                    <label class="custom-control-label" for="thioether">Thioether</label>
+
+                                                </div>
+                                                <div class="custom-control custom-checkbox small custom-control-inline">
+                                                    <input type="checkbox" class="custom-control-input" id="glycosidic" ng-model="spectra.bonds.glycosidic">
+                                                    <label class="custom-control-label" for="glycosidic">Glycosidic</label>
+
+                                                </div>
+                                            </div>
+                                        </div>
+
+
+
+                                        <div class="form-group">
+                                            <label>Ion types</label>
+
+
+                                            <div>
+                                                <div class="custom-control custom-checkbox small custom-control-inline">
+                                                    <input type="checkbox" class="custom-control-input" id="xa" ng-model="spectra.ions.x_a">
+                                                    <label class="custom-control-label" for="xa">x / a</label>
+
+                                                </div>
+                                                <div class="custom-control custom-checkbox small custom-control-inline">
+                                                    <input type="checkbox" class="custom-control-input" id="yb" ng-model="spectra.ions.y_b">
+                                                    <label class="custom-control-label" for="yb">y / b</label>
+
+                                                </div>
+                                                <div class="custom-control custom-checkbox small custom-control-inline">
+                                                    <input type="checkbox" class="custom-control-input" id="zc" ng-model="spectra.ions.z_c">
+                                                    <label class="custom-control-label" for="zc">z / c</label>
+                                                </div>
+
+                                            </div>
+
+                                        </div>
+
+
+
                                         <div class="form-group">
                                             <label>Neutral losses</label>
-                                            <div class="custom-control custom-checkbox small">
-                                                <input type="checkbox" class="custom-control-input" id="waterloss" ng-model="spectra.neutrallosses.water">
-                                                <label class="custom-control-label" for="waterloss">Water loss</label>
-
-                                            </div>
-                                            <div class="custom-control custom-checkbox small">
-                                                <input type="checkbox" class="custom-control-input" id="ammonialoss" ng-model="spectra.neutrallosses.ammonia">
-                                                <label class="custom-control-label" for="ammonialoss">Ammonia loss</label>
-
-                                            </div>
-                                            <div class="custom-control custom-checkbox small">
-                                                <input type="checkbox" class="custom-control-input" id="coloss" ng-model="spectra.neutrallosses.co">
-                                                <label class="custom-control-label" for="coloss">CO loss</label>
-
-                                            </div>
-                                            <div class="custom-control custom-checkbox small">
-                                                <input type="checkbox" class="custom-control-input" id="c2h4loss" ng-model="spectra.neutrallosses.c2h4">
-                                                <label class="custom-control-label" for="c2h4loss">C<sub>2</sub>H<sub>4</sub> loss</label>
-
+                                            <div>
+                                                <div class="custom-control custom-checkbox small custom-control-inline">
+                                                    <input type="checkbox" class="custom-control-input" id="waterloss" ng-model="spectra.neutrallosses.h2o">
+                                                    <label class="custom-control-label" for="waterloss">Water loss</label>
+                                                </div>
+                                                <div class="custom-control custom-checkbox small custom-control-inline">
+                                                    <input type="checkbox" class="custom-control-input" id="ammonialoss" ng-model="spectra.neutrallosses.nh3">
+                                                    <label class="custom-control-label" for="ammonialoss">Ammonia loss</label>
+                                                </div>
+                                                <div class="custom-control custom-checkbox small custom-control-inline">
+                                                    <input type="checkbox" class="custom-control-input" id="coloss" ng-model="spectra.neutrallosses.co">
+                                                    <label class="custom-control-label" for="coloss">CO loss</label>
+                                                </div>
+                                                <div class="custom-control custom-checkbox small custom-control-inline">
+                                                    <input type="checkbox" class="custom-control-input" id="c2h4loss" ng-model="spectra.neutrallosses.c2h4">
+                                                    <label class="custom-control-label" for="c2h4loss">C<sub>2</sub>H<sub>4</sub> loss</label>
+                                                </div>
                                             </div>
                                         </div>
 

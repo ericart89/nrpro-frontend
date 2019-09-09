@@ -13,9 +13,7 @@
 
                 $scope.data=resp.data;
                 $scope.isNewView=true;
-
-                //console.log($scope.data);
-                //$stateParams.id
+                $scope.ionTypeAnnot=true;
                 $scope.annotFilter=undefined;
 
                 function toUnicode(annot) {
@@ -43,14 +41,20 @@
                     var annot=[];
                     var hasAnnot=true;
                     var spectraAnnot=[];
-                    spectraAnnot.push(Math.round(+d.mz * 100) / 100);
+                    //spectraAnnot.push(Math.round(+d.mz * 100) / 100);
+                    var mzLabel=Math.round(+d.mz * 100) / 100;
+                    spectraAnnot.push({
+                        ionAnnot:mzLabel.toString(),
+                        condensedSeqAnnot:mzLabel.toString()
+                    });
                     d.annotations.forEach(function(d){
                         if(d.fragmentAnnotation != null){
                             var charge=d.fragmentAnnotation.charge;
                             var tMz=+d.fragmentAnnotation.theoreticalMz;
+                            var nl=d.fragmentAnnotation.neutralLosses;
                             var fragLabels=[];
                             var monLabels=[];
-                            //console.log(d.fragmentAnnotation.annotation);
+
                             d.fragmentAnnotation.monomerNodeIdxs.forEach(function(idx){
                                 fragLabels.push("f"+idx);
                             });
@@ -60,9 +64,23 @@
                                     monLabels.push("m"+d);
                                 }
                             });
+
                             if(a.ionAnnot!=null){
                                 a.ionAnnot=toUnicode(a.ionAnnot);
-                                spectraAnnot.push("["+a.condensed+"]".concat(a.ionAnnot));
+                                if(nl){
+                                    var nlChargeAnnot="-".concat(nl)+"("+charge+")";
+                                    spectraAnnot.push({
+                                        ionAnnot:a.ionAnnot+nlChargeAnnot,
+                                        condensedSeqAnnot:"["+a.condensed+"]"+nlChargeAnnot
+                                    });
+                                }else{
+                                    var chargeAnnot="("+charge+")";
+                                    spectraAnnot.push({
+                                        ionAnnot:a.ionAnnot+chargeAnnot,
+                                        condensedSeqAnnot:"["+a.condensed+"]"+chargeAnnot
+                                    });
+                                }
+
                             }
                             annot.push({
                                 charge:charge,
@@ -71,7 +89,7 @@
                                 annot:a,
                                 fragLabels:fragLabels,
                                 monLabels:monLabels,
-                                nl:d.fragmentAnnotation.neutralLoss,//d.fragmentAnnotation.neutralLoss
+                                nl:nl,//d.fragmentAnnotation.neutralLoss
 
                             });
                         }else{
@@ -155,18 +173,20 @@
                     $scope.unfiltered=$scope.peaks;
                     $scope.refresh();
                 };
-                $scope.reset= function() {
-                    $scope.peaks=angular.copy($scope.original);
-                    $scope.unfiltered=$scope.peaks;
-                    $scope.refresh();
-                };
+
 
 
                 $scope.isLoading=false;
             }
 
+
         );
+
+
     }
+
+
+
 })();
 
 

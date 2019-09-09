@@ -25,7 +25,12 @@
                     }else{
                         fd.append(key, null);
                     }
-                }else{
+                }else if(key=="bonds" || key=="ions"){
+                    for(var n in data[key]){
+                        if(data[key][n])
+                            fd.append(key, n);
+                    }
+                } else{
                     fd.append(key, data[key]);
                 }
             }

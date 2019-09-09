@@ -188,3 +188,22 @@ a.disabled{
 .label{
     font-size: 12px;
 }
+
+.switch-left{
+    border-radius: 2rem 0 0 2rem !important;
+    border-width: 2px;
+}
+
+.switch-right{
+    border-radius: 0 2rem 2rem 0 !important;
+    border-width: 2px;
+
+}
+/*
+.switch-off{
+
+    background-color: white;
+    color: #858796;
+}*/
+
+

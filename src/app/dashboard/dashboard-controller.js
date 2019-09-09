@@ -31,7 +31,6 @@
 
         $scope.files=Array.from($scope.mapResults.keys());
 
-
         if ($(window).width() < 768) {
             $scope.toggled=true;
         }else{
@@ -64,6 +63,7 @@
             }
         });
         $scope.isNewView=false;
+
 
 
     }
