@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en" >
+
 <div class="bg-gradient-primary">
     <div class="container">
         <!-- Outer Row -->
@@ -18,11 +19,7 @@
                                         <p>Tool for the analysis of MS/MS from peptidic natural products.</p>
                                     </div>
                                     <form class="user">
-                                        <div class="form-group">
-                                            <label for="inputPepCharge">Peptide Charge</label>
-                                            <input type="number" min="1" max="2" class="form-control" id="inputPepCharge"
-                                               placeholder="Enter Precursor Charge..." ng-model="spectra.charge">
-                                        </div>
+
                                         <div class="form-group">
                                             <label for="inputMsmsTolerance">MS/MS Tolerance</label>
                                             <div class="input-group">
@@ -31,61 +28,17 @@
                                             </div>
                                         </div>
 
-
-
-                                        <div class="form-group">
-                                            <label>Fragmentation bonds</label>
-                                            <div>
-                                                <div class="custom-control custom-checkbox small custom-control-inline">
-                                                    <input type="checkbox" class="custom-control-input" id="amide" ng-model="spectra.bonds.amino">
-                                                    <label class="custom-control-label" for="amide">Amide</label>
-
-                                                </div>
-                                                <div class="custom-control custom-checkbox small custom-control-inline">
-                                                    <input type="checkbox" class="custom-control-input" id="ester" ng-model="spectra.bonds.ester">
-                                                    <label class="custom-control-label" for="ester">Ester</label>
-
-                                                </div>
-                                                <div class="custom-control custom-checkbox small custom-control-inline">
-                                                    <input type="checkbox" class="custom-control-input" id="thioether" ng-model="spectra.bonds.thioether">
-                                                    <label class="custom-control-label" for="thioether">Thioether</label>
-
-                                                </div>
-                                                <div class="custom-control custom-checkbox small custom-control-inline">
-                                                    <input type="checkbox" class="custom-control-input" id="glycosidic" ng-model="spectra.bonds.glycosidic">
-                                                    <label class="custom-control-label" for="glycosidic">Glycosidic</label>
-
-                                                </div>
-                                            </div>
+                                        <label>Dissociation Technique</label>
+                                        <div >
+                                            <label >
+                                                <input type="radio" ng-model="spectra.dissociationTech" value="CID" >
+                                                CID
+                                            </label>
+                                            <label class="ml-3">
+                                                <input type="radio" ng-model="spectra.dissociationTech" value="ETD">
+                                                ETD
+                                            </label>
                                         </div>
-
-
-
-                                        <div class="form-group">
-                                            <label>Ion types</label>
-
-
-                                            <div>
-                                                <div class="custom-control custom-checkbox small custom-control-inline">
-                                                    <input type="checkbox" class="custom-control-input" id="xa" ng-model="spectra.ions.x_a">
-                                                    <label class="custom-control-label" for="xa">x / a</label>
-
-                                                </div>
-                                                <div class="custom-control custom-checkbox small custom-control-inline">
-                                                    <input type="checkbox" class="custom-control-input" id="yb" ng-model="spectra.ions.y_b">
-                                                    <label class="custom-control-label" for="yb">y / b</label>
-
-                                                </div>
-                                                <div class="custom-control custom-checkbox small custom-control-inline">
-                                                    <input type="checkbox" class="custom-control-input" id="zc" ng-model="spectra.ions.z_c">
-                                                    <label class="custom-control-label" for="zc">z / c</label>
-                                                </div>
-
-                                            </div>
-
-                                        </div>
-
-
 
                                         <div class="form-group">
                                             <label>Neutral losses</label>
@@ -107,6 +60,15 @@
                                                     <label class="custom-control-label" for="c2h4loss">C<sub>2</sub>H<sub>4</sub> loss</label>
                                                 </div>
                                             </div>
+                                        </div>
+
+                                        <div class="custom-control custom-switch mb-3">
+                                            <input type="checkbox" class="custom-control-input" id="decoy" ng-model="spectra.useDecoy">
+                                            <label class="custom-control-label" for="decoy">Decoy</label>
+                                        </div>
+
+                                        <div class="alert alert-info" ng-hide="!spectra.useDecoy">
+                                            Note that activating the decoy may <strong>slow down</strong> the process.
                                         </div>
 
                                         <div class="mb-4" >

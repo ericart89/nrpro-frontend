@@ -136,7 +136,10 @@
 
                     barlabG.selectAll('.barLabel')
                         .data(function (d) {
-                            return d.spectraAnnot;
+                            var notRevAnnot=d.spectraAnnot;
+                            var reversedAnnot = notRevAnnot.slice(1, notRevAnnot.length).reverse();
+                            reversedAnnot.unshift(notRevAnnot[0]);
+                            return reversedAnnot;
                         }).enter()
                         .append("text")
                         .classed('barLabel', true)
@@ -159,8 +162,9 @@
                             if(i!=0){
                                 d3.select(this).style("font-weight","bold");
                                 if(data[j].hasAnnot){
-                                    if(i<=data[j].spectraAnnot.length-1){
-                                        HighlightService.highlightMol(data[j].annot[i-1]);
+                                    var lenAnnot=data[j].spectraAnnot.length-1;
+                                    if(i<=lenAnnot){
+                                        HighlightService.highlightMol(data[j].annot[lenAnnot-i]);
                                     }
                                 }
                             }

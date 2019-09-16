@@ -9,26 +9,17 @@
         $scope.isLoading=false;
         $scope.serverError=false;
         $scope.spectra={
-            charge:1,
-            tolerance:0.5,
             file:"g",
+            tolerance:0.1,
+            useDecoy:false,
+            dissociationTech:"CID",
             neutrallosses:{
                 h2o: true,
                 nh3: true,
                 co:true,
                 c2h4:false
             },
-            bonds:{
-                amino:true,
-                ester:true,
-                thioether:false,
-                glycosidic:false
-            },
-            ions:{
-                x_a:false,
-                y_b:true,
-                z_c:false
-            }
+
         };
         $scope.sendFile = function(){
             $scope.isLoading=true;

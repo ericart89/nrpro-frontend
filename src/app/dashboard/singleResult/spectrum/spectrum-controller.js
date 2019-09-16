@@ -28,7 +28,7 @@
                 }
 
 
-                var peaksData = resp.data;
+                var peaksData = resp.data.consensusSpectrum;
 
                 var peaks = [];
 
@@ -47,18 +47,19 @@
                         ionAnnot:mzLabel.toString(),
                         condensedSeqAnnot:mzLabel.toString()
                     });
-                    d.annotations.forEach(function(d){
-                        if(d.fragmentAnnotation != null){
-                            var charge=d.fragmentAnnotation.charge;
-                            var tMz=+d.fragmentAnnotation.theoreticalMz;
-                            var nl=d.fragmentAnnotation.neutralLosses;
+                    if(d.annotations !== undefined && d.annotations.length !== 0){
+                        d.annotations.forEach(function(d){
+                            var charge=d.charge;
+                            var tMz=+d.theoreticalMz;
+                            var nl=d.neutralLosses;
                             var fragLabels=[];
                             var monLabels=[];
 
-                            d.fragmentAnnotation.monomerNodeIdxs.forEach(function(idx){
+                            d.monomerNodeIdxs.forEach(function(idx){
                                 fragLabels.push("f"+idx);
                             });
-                            var a =d.fragmentAnnotation.annotation;
+                            var a =d.annotation;
+
                             a.monomerIdxs.forEach(function (d) {
                                 if(d!=0){
                                     monLabels.push("m"+d);
@@ -84,7 +85,7 @@
                             }
                             annot.push({
                                 charge:charge,
-                                mass:d.fragmentAnnotation.theoreticalMass,
+                                mass:d.theoreticalMass,
                                 mzdiff:((((expMz*charge)-(tMz*charge))/(tMz*charge))* Math.pow(10,6)),
                                 annot:a,
                                 fragLabels:fragLabels,
@@ -92,20 +93,23 @@
                                 nl:nl,//d.fragmentAnnotation.neutralLoss
 
                             });
-                        }else{
-                            hasAnnot=false;
-                            annot.push({
-                                charge:0,
-                                mass:0,
-                                mzdiff:0,
-                                annot:"-",
-                                fragLabels:[],
-                                monLabels:[],
-                                nl:"-"
-                            });
-                        }
 
-                    });
+
+                        });
+
+                    }else{
+                        hasAnnot=false;
+                        annot.push({
+                            charge:0,
+                            mass:0,
+                            mzdiff:0,
+                            annot:"-",
+                            fragLabels:[],
+                            monLabels:[],
+                            nl:"-"
+                        });
+                    }
+
                     peaks.push({
                         mz: d.mz,
                         i: d.i,

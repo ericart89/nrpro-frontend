@@ -2,6 +2,7 @@
     'use strict';
     var app=angular.module('dashboard', ['ui.router']);
     app.config(['$stateProvider',function($stateProvider) {
+
             $stateProvider
                 .state('root',{
                     url:'',
@@ -47,6 +48,7 @@
                    url:'*path',
                    template: '<strong> Page not found </strong>'
                 });
+
 
     }]);
 
