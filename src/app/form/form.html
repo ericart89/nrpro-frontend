@@ -45,20 +45,31 @@
                                             <div>
                                                 <div class="custom-control custom-checkbox small custom-control-inline">
                                                     <input type="checkbox" class="custom-control-input" id="waterloss" ng-model="spectra.neutrallosses.h2o">
-                                                    <label class="custom-control-label" for="waterloss">Water loss</label>
+                                                    <label class="custom-control-label" for="waterloss">-H<sub>2</sub>O</label>
                                                 </div>
                                                 <div class="custom-control custom-checkbox small custom-control-inline">
                                                     <input type="checkbox" class="custom-control-input" id="ammonialoss" ng-model="spectra.neutrallosses.nh3">
-                                                    <label class="custom-control-label" for="ammonialoss">Ammonia loss</label>
-                                                </div>
-                                                <div class="custom-control custom-checkbox small custom-control-inline">
-                                                    <input type="checkbox" class="custom-control-input" id="coloss" ng-model="spectra.neutrallosses.co">
-                                                    <label class="custom-control-label" for="coloss">CO loss</label>
+                                                    <label class="custom-control-label" for="ammonialoss">-NH<sub>3</sub></label>
                                                 </div>
                                                 <div class="custom-control custom-checkbox small custom-control-inline">
                                                     <input type="checkbox" class="custom-control-input" id="c2h4loss" ng-model="spectra.neutrallosses.c2h4">
-                                                    <label class="custom-control-label" for="c2h4loss">C<sub>2</sub>H<sub>4</sub> loss</label>
+                                                    <label class="custom-control-label" for="c2h4loss">-C<sub>2</sub>H<sub>4</sub></label>
                                                 </div>
+
+                                            </div>
+                                        </div>
+                                        <div class="form-group">
+                                            <label>Adducts</label>
+                                            <div>
+                                                <div class="custom-control custom-checkbox small custom-control-inline">
+                                                    <input type="checkbox" class="custom-control-input" id="waterAdduct" ng-model="spectra.adducts.h2o">
+                                                    <label class="custom-control-label" for="waterAdduct">+H<sub>2</sub>O</label>
+                                                </div>
+                                                <div class="custom-control custom-checkbox small custom-control-inline">
+                                                    <input type="checkbox" class="custom-control-input" id="coAdduct" ng-model="spectra.adducts.co">
+                                                    <label class="custom-control-label" for="coAdduct">+CO</label>
+                                                </div>
+
                                             </div>
                                         </div>
 

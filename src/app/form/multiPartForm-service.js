@@ -14,7 +14,7 @@
                     for(i = 0; i < data[key].length; i++){
                         fd.append(key, data[key][i]);
                     }
-                }else if(key=="neutrallosses"){
+                }else if(key=="neutrallosses" || key=="adducts"){
                   //console.log(data[key]);
                     var nlArray= data[key];
                     if(nlArray.length!=0){

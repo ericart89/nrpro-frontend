@@ -15,7 +15,10 @@
                  <th>Formula</th>
                  <th>Norine ID</th>
                  <th>ChEBI ID</th>
-                 <th>Score</th>
+                 <th>NPAtlas ID</th>
+                 <th>Annotated Peaks</th>
+                 <th>Scored Peaks</th>
+                 <th>P Value</th>
                  <th></th>
              </tr>
              </thead>
@@ -44,7 +47,16 @@
                      </div>
                  </td>
 
-                 <td>{{mapResults.get(f)[0].score}}</td>
+                 <td>
+                     <div ng-repeat="npAtlasId in mapResults.get(f)[0].candidate.externalIds.NPAtlas">
+                         <a class="badge badge-primary" ng-href="https://www.npatlas.org/joomla/index.php/explore/compounds#npaid={{npAtlasId}}"
+                            target="_blank">{{npAtlasId}}</a>
+                     </div>
+                 </td>
+
+                 <td>{{mapResults.get(f)[0].annotPeaks}}</td>
+                 <td>{{mapResults.get(f)[0].scoredPeaks}}</td>
+                 <td>{{mapResults.get(f)[0].pVal}}</td>
                  <td class="text-center" >
                      <i class="fas fa-eye icon-gray" style="font-size: 15px;" ng-if="mapResults.get(f)[0].spectraId !=null" ui-sref='results.file({file:f,id:mapResults.get(f)[0].spectraId})'></i>
                  </td>
@@ -70,7 +82,16 @@
                      </div>
                  </td>
 
-                 <td>{{result.score}}</td>
+                 <td>
+                     <div ng-repeat="npAtlasId in result.candidate.externalIds.NPAtlas">
+                         <a class="badge badge-primary" ng-href="https://www.npatlas.org/joomla/index.php/explore/compounds#npaid={{npAtlasId}}"
+                            target="_blank">{{npAtlasId}}</a>
+                     </div>
+                 </td>
+
+                 <td>{{result.annotPeaks}}</td>
+                 <td>{{result.scoredPeaks}}</td>
+                 <td>{{result.pVal}}</td>
                  <td class="text-center">
                      <i class="fas fa-eye icon-gray" style="font-size: 15px;" ui-sref='results.file({file:f,id:result.spectraId})'></i>
                  </td>

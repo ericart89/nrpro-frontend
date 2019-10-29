@@ -8,7 +8,6 @@
     function spectraController($scope, resp,$stateParams,SingleSpectrumService) {
         $scope.isLoading=true;
 
-
         SingleSpectrumService.getSingleSpectrum($stateParams.id).then(function (resp) {
 
                 $scope.data=resp.data;
@@ -69,7 +68,7 @@
                             if(a.ionAnnot!=null){
                                 a.ionAnnot=toUnicode(a.ionAnnot);
                                 if(nl){
-                                    var nlChargeAnnot="-".concat(nl)+"("+charge+")";
+                                    var nlChargeAnnot=nl+"("+charge+")";
                                     spectraAnnot.push({
                                         ionAnnot:a.ionAnnot+nlChargeAnnot,
                                         condensedSeqAnnot:"["+a.condensed+"]"+nlChargeAnnot
@@ -103,10 +102,10 @@
                             charge:0,
                             mass:0,
                             mzdiff:0,
-                            annot:"-",
+                            annot:"",
                             fragLabels:[],
                             monLabels:[],
-                            nl:"-"
+                            nl:""
                         });
                     }
 
@@ -157,8 +156,8 @@
                             charge:0,
                             mass:0,
                             mzdiff:0,
-                            annot:"-",
-                            nl:"-"
+                            annot:"",
+                            nl:""
                         }];
                         d.hasAnnot=false;
                     });

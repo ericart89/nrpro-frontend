@@ -10,16 +10,18 @@
         $scope.serverError=false;
         $scope.spectra={
             file:"g",
-            tolerance:0.1,
+            tolerance:0.05,
             useDecoy:false,
             dissociationTech:"CID",
             neutrallosses:{
                 h2o: true,
                 nh3: true,
-                co:true,
                 c2h4:false
             },
-
+            adducts:{
+                h2o: false,
+                co:false
+            }
         };
         $scope.sendFile = function(){
             $scope.isLoading=true;

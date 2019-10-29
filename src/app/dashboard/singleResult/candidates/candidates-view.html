@@ -9,7 +9,9 @@
                 <th>Compound name</th>
                 <th>Monoisotopic mass</th>
                 <th>Formula</th>
-                <th>Score</th>
+                <th>Annotated Peaks</th>
+                <th>Scored Peaks</th>
+                <th>P Values</th>
             </tr>
             </thead>
 
@@ -17,7 +19,9 @@
                 <td>{{candidate.candidate.name}}</td><!--rowspan={{p.annot.length}}-->
                 <td>{{candidate.candidate.monoisotopicMass}}</td>
                 <td ng-bind-html="candidate.candidate.formula | safeHtml"></td>
-                <td>{{candidate.score}}</td><!--rowspan={{p.annot.length}}-->
+                <td>{{candidate.annotPeaks}}</td><!--rowspan={{p.annot.length}}-->
+                <td>{{candidate.scoredPeaks}}</td><!--rowspan={{p.annot.length}}-->
+                <td>{{candidate.pVal}}</td><!--rowspan={{p.annot.length}}-->
             </tr>
         </table>
     </div>

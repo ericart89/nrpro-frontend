@@ -14,6 +14,7 @@
         }
 
         $scope.allResults=resp.data.results;//resp.data.results;
+        var hasPVal=resp.data.hasPVal;
 
         $scope.mapResults = new Map();
         $scope.allResults.forEach(function (d) {
@@ -27,7 +28,12 @@
         });
 
         for (const array of $scope.mapResults.values()) {
-            array.sort((a,b) => (a.score > b.score) ? -1 : ((b.score > a.score) ? 1 : 0));}
+            if(hasPVal){
+                array.sort((a,b) => (a.pVal < b.pVal) ? -1 : ((b.pVal < a.pVal) ? 1 : 0));
+            }else{
+                array.sort((a,b) => (a.scoredPeaks > b.scoredPeaks) ? -1 : ((b.scoredPeaks > a.scoredPeaks) ? 1 : 0));
+            }
+        }
 
         $scope.files=Array.from($scope.mapResults.keys());
 

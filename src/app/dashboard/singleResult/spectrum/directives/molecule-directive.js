@@ -79,7 +79,7 @@
                             'index' : d.cdk_idx,
                             'name':d.name,
                             'x' : (d.x*10)+centerCoordinateX,
-                            'y' : (d.y*10)+centerCoordinateY,
+                            'y' : (-d.y*10)+centerCoordinateY,
                             'fixed': true,
                             'res':d.residueIdx,
                             'monName':d.monName,
@@ -133,7 +133,7 @@
                         return {
                             'source': parseInt(atomsMap.get(d.atoms[0])),
                             'target': parseInt(atomsMap.get(d.atoms[1])),
-                            'arity':d.bondType
+                            'arity':d.arity
                         }
                     });
 
