@@ -156,11 +156,20 @@
                     <th ng-click="sortData('mz')" ng-class="getSortClass('mz')">m/z</th>
                     <th ng-click="sortData('i')" ng-class="getSortClass('i')">Intensity</th>
                     <th ng-click="sortData('annot[0].annot.ionAnnot')" ng-class="getSortClass('annot[0].annot.ionAnnot')">Ion</th>
+                    <th >Composition</th>
                     <th ng-click="sortData('annot[0].charge')" ng-class="getSortClass('annot[0].charge')">Charge</th>
                     <th ng-click="sortData('annot[0].mass')" ng-class="getSortClass('annot[0].mass')">Mass</th>
-                    <th ng-click="sortData('annot[0].mzdiff')" ng-class="getSortClass('annot[0].mzdiff')">ppm</th>
+                   <!-- <th ng-click="sortData('annot[0].mzdiff')" ng-class="getSortClass('annot[0].mzdiff')">ppm</th>-->
+
+                    <th ng-click="sortData('annot[0].mzdiff[0]')" ng-class="getSortClass('annot[0].mzdiff')" style="display:flex">
+                        <select name="mzDiffUnit" ng-click="$event.stopPropagation()" ng-model="mzDiffUnit"
+                        class="custom-select"  style="width:auto;padding: initial; font-weight: bold; height: auto" >
+                            <option value="0">ppm</option>
+                            <option value="1">Da</option>
+                        </select>
+                    </th>
                     <th>Peptide</th>
-                    <th>Neutral Losses</th>
+                    <th>NL</th>
                     <th ></th>
                 </tr>
                 </thead>
@@ -173,9 +182,10 @@
                     <td>{{p.mz | number:4}}</td><!--rowspan={{p.annot.length}}-->
                     <td>{{p.i | number:4}}</td><!--rowspan={{p.annot.length}}-->
                     <td>{{p.annot[0].annot.ionAnnot}}</td><!--rowspan={{p.annot.length}}-->
+                    <td ng-bind-html="p.annot[0].composition | safeHtml"></td>
                     <td>{{p.annot[0].charge}}</td>
                     <td>{{p.annot[0].mass | number:4}}</td>
-                    <td>{{p.annot[0].mzdiff | number:1}}</td>
+                    <td>{{p.annot[0].mzdiff[mzDiffUnit] | number:5}}</td>
                     <td ng-bind-html="p.annot[0].annot.full | safeHtml"></td>
                     <td>{{p.annot[0].nl}}</td>
                     <td class="text-center">
@@ -187,9 +197,10 @@
                 <tr hl-frag targets="a" class="extraAnnot" ng-repeat="a in p.annot.slice(1,annot.length)">
                     <td colspan="3"></td>
                     <td>{{a.annot.ionAnnot}}</td>
+                    <td  ng-bind-html="a.composition | safeHtml"></td>
                     <td>{{a.charge}}</td>
                     <td>{{a.mass.toFixed(4)}}</td>
-                    <td>{{a.mzdiff.toFixed(1)}}</td>
+                    <td>{{a.mzdiff[mzDiffUnit].toFixed(5)}}</td>
                     <td ng-bind-html="a.annot.full | safeHtml"></td>
                     <td>{{a.nl}}</td>
                 </tr>

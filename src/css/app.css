@@ -201,6 +201,14 @@ a.disabled{
 .separator{
     stroke: white !important;
 }
+.table th{
+    padding: 0.75rem 2rem 0.75rem 0.75rem;
+}
+.card-fake-file{
+    right: 215px;
+    border: transparent;
+    width: 50%;
+}
 /*
 .switch-off{
 

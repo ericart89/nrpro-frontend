@@ -41,16 +41,16 @@
 
                 function renderSpectrum(data, ionTypeAnnot) {
 
-                    var margin = {top: 90, right: 22, bottom: 75, left: 40},
-                        margin2 = {top: 340, right: 22, bottom: 20, left: 40},
+                    var margin = {top: 90, right: 40, bottom: 75, left: 40},
+                        margin2 = {top: 340, right: 40, bottom: 30, left: 40},
                         width = 750 - margin.left - margin.right,
                         height = 400 - margin.top - margin.bottom,
                         height2 = 400 - margin2.top - margin2.bottom;
                     var fullHeight=height + margin.top + margin.bottom,
                         fullWidth=width + margin.left + margin.right;
 
-                    var x = d3.scale.linear().range([0, width]),
-                        x2 = d3.scale.linear().range([0, width]),//range([0, width])
+                    var x = d3.scale.linear().range([0, width-5]),//-50??
+                        x2 = d3.scale.linear().range([0, width-5]),//range([0, width])
                         y = d3.scale.linear().range([height, 0]),
                         y2 = d3.scale.linear().range([height2, 0]);
 
@@ -96,7 +96,7 @@
                         .attr("class", "y axis")
                         .call(yAxis)
                         .append("text")
-                        .attr("y", -10)
+                        .attr("y", -20)
                         .attr("x", -30 )
                         .text("Intensity (%)");
 
@@ -106,6 +106,9 @@
                         .append("rect")
                         .attr("width", width)
                         .attr("height", height);
+
+
+
                     //enter
                     var bars =  focus.selectAll('.bar')
                         .data(data)
@@ -117,8 +120,15 @@
                         .attr("y", function (d, i) {return y(d.perci);})
                         .attr("mz", function (d, i) {return d.mz;})
                         .attr("clip-path", "url(#clip)")
-                        .style("fill",function (d) {return d.hasAnnot ? "steelblue" : "black"});
-
+                        .style("fill",function (d) {
+                            if(d.hasAnnot){
+                                return "steelblue";
+                            }else if(d.isIsotope){
+                                return "#f6c23e";
+                            }else{
+                                return "black";
+                            }
+                        });
 
                     var barlabG=focus.selectAll('.barLabelGroup')
                         .data(data).enter()
@@ -129,10 +139,47 @@
                             var yTrans=y(d.perci)-3;
                            return "translate("+xTrans+","+yTrans+")";
                         })
-
+                        .attr('mz',function (d) {
+                            return d.mz;
+                        })
                         .attr('i',function (d) {
                             return d.perci;
                         });
+
+                    //visibleLabels => this part of code should be externalized to a service because it is repeated in the brush
+                    var selectedLabels=[];
+                    var brushSize=data[data.length-1].mz-data[0].mz;
+                    var windowSize= Math.ceil(brushSize/4);
+                    var idx=0;
+                    var mz=data[0].mz;
+                    var n=1;
+                    while(idx<data.length){
+                        var end=data[0].mz+(n*windowSize);
+                        var windowData=[];
+                        while(mz<end && idx<data.length){
+                            mz=data[idx].mz;
+                            windowData.push(data[idx]);
+                            idx++;
+                        }
+                        windowData.sort(function(d1, d2) {
+                            return d2.perci - d1.perci;
+                        });
+                        if(windowData.length>0){
+                            var target=windowData[0].perci;
+                            selectedLabels.push(windowData[0].mz);
+                            var l=windowData.length;
+                            if(l>5){
+                                l=5;
+                            }
+                            for(var i = 0; i < l; i++){
+                                if(target-windowData[i].perci>20){
+                                    target=windowData[i].perci;
+                                    selectedLabels.push(windowData[i].mz);
+                                }
+                            }
+                        }
+                        n++;
+                    }
 
                     barlabG.selectAll('.barLabel')
                         .data(function (d) {
@@ -147,8 +194,10 @@
                             return -(i*15);
                         })
                         .attr('visibility',function (d) {
-                            if(+d3.select(this.parentNode).attr('i')< 50){
-                              return "hidden";
+                            if(selectedLabels.includes(+d3.select(this.parentNode).attr('mz'))){
+                                return "visible";
+                            }else{
+                                return "hidden";
                             }
                         })
                         .text(function (d,i,j) {
@@ -178,7 +227,6 @@
                     focus.select(".x.axis").call(xAxis);
                     focus.select(".y.axis").call(yAxis);
 
-
                     var subBars = context.selectAll('.subBar')
                         .data(data);
 
@@ -204,46 +252,89 @@
                     function brushed() {
                         //check if empty()
                         var updatedData;
-
-                        if(brush.extent()[0] != brush.extent()[1])
+                        var addInvBars=false;
+                        var brushStart=+brush.extent()[0];
+                        var brushEnd=+brush.extent()[1];
+                        if(brushStart != brushEnd)
                         {
+                            addInvBars=true;
                             updatedData = data.filter(function(d){
-                                return (brush.extent()[0] <= d.mz) && (d.mz <= brush.extent()[1]);
+                                return (brushStart <= d.mz) && (d.mz <= brushEnd);
                             });
-
                         } else {
-                            updatedData=data
+                            updatedData=data;
+                            brushStart=data[0].mz;
+                            brushEnd=data[data.length-1].mz;
                         }
-                        console.log(updatedData);
-                        //x.domain(brush.empty() ? x2.domain() : brush.extent());
+
 
                         //update
                         var maxY=d3.max(updatedData, function(d) { return d.perci;});
-
-                        //x.domain(updatedData.map(function(d){ return d.mz}));
-                        //x.domain(d3.extent(updatedData,function(d) { return d.mz;}));
                         x.domain(d3.extent(updatedData, function(d) { return d.mz;}));
-
                         y.domain([0,maxY]);
 
-                        var halfIntens=maxY/2;
-                        //always annotate the highest 10
-                        var hasFewPeaks=false;
-                        if(updatedData.length<15){
-                            hasFewPeaks=true;
+                        var selectedLabels=[];
+                        if (updatedData.length>0){
+                           //visibleLabels
+                           var brushSize=brushEnd-brushStart;
+                           var windowSize= Math.ceil(brushSize/4);
+                           var idx=0;
+                           var mz=updatedData[0].mz;
+                           var n=0;
+                           while(idx<updatedData.length){
+                               var end=brushStart+((n+1)*windowSize);
+                               var windowData=[];
+                               while(mz<end && idx<updatedData.length){
+                                   mz=updatedData[idx].mz;
+                                   windowData.push(updatedData[idx]);
+                                   idx++;
+                               }
+                               windowData.sort(function(d1, d2) {
+                                   return d2.perci - d1.perci;
+                               });
+                               if(windowData.length>0){
+                                   var target=windowData[0].perci;
+                                   selectedLabels.push(windowData[0].mz);
+                                   var l=windowData.length;
+                                   if(l>5){
+                                       l=5;
+                                   }
+                                   for(var i = 0; i < l; i++){
+                                       if(target-windowData[i].perci>20){
+                                           target=windowData[i].perci;
+                                           selectedLabels.push(windowData[i].mz);
+                                       }
+                                   }
+                               }
+                               n++;
+                           }
+                       }
+
+                        if(addInvBars){
+                            var invBarStart={
+                                mz:brush.extent()[0],
+                                perci:50
+                            };
+                            var invBarEnd={
+                                mz:brush.extent()[1],
+                                perci:50
+                            };
+                            updatedData.unshift(invBarStart);
+                            updatedData.push(invBarEnd);
+
                         }
 
                         focus.selectAll('.bar')
                             .attr("x", function (d, i) {
                                 var mz=x(d.mz);
-                                if(mz){
+                                if(mz>=0){
                                     return mz;
                                 }else{
                                     return "-420";
                                 }
                             })
                             .attr("y", function (d, i) {
-                                    return y(d.perci);
+                                return y(d.perci);
                             })
                             .attr("height", function (d, i) {return height - y(d.perci);});
 
@@ -252,7 +343,7 @@
                                 var mz=x(d.mz);
                                 var xTrans=-696;
                                 var yTrans=-696;
-                                if(mz){
+                                if(mz>=0){
                                    xTrans=mz-17;
                                    yTrans=y(d.perci)-3;
                                 }
@@ -260,32 +351,23 @@
                             })
                             .selectAll('.barLabel')
                             .attr('visibility',function (d) {
-                                if(hasFewPeaks){
+                                if(selectedLabels.includes(+d3.select(this.parentNode).attr('mz'))){
                                     return "visible";
                                 }else{
-                                    if(+d3.select(this.parentNode).attr('i')<halfIntens){
-                                        return "hidden";
-                                    }else{
-                                        return "visible";
-                                    }
+                                    return "hidden";
                                 }
 
                             });
-
-
                         focus.select(".x.axis").call(xAxis);
                         focus.select(".y.axis").call(yAxis);
-
+                        if(addInvBars){
+                            updatedData.splice(0,1);
+                            updatedData.splice(updatedData.length-1,1);
+                        }
                         //focus.selectAll('.bar').data(updatedData).exit().remove();
                        //scope.$apply();
 
                     }
-
-
-
-
-
-
                 }
 
             }

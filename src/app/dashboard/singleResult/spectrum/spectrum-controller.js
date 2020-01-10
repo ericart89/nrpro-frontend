@@ -10,10 +10,12 @@
 
         SingleSpectrumService.getSingleSpectrum($stateParams.id).then(function (resp) {
 
+                //this could be put everything in a single object called settings
                 $scope.data=resp.data;
                 $scope.isNewView=true;
                 $scope.ionTypeAnnot=true;
                 $scope.annotFilter=undefined;
+                $scope.mzDiffUnit="0";
 
                 function toUnicode(annot) {
                     var UCEnum = {
@@ -40,6 +42,7 @@
                     var annot=[];
                     var hasAnnot=true;
                     var spectraAnnot=[];
+
                     //spectraAnnot.push(Math.round(+d.mz * 100) / 100);
                     var mzLabel=Math.round(+d.mz * 100) / 100;
                     spectraAnnot.push({
@@ -53,7 +56,7 @@
                             var nl=d.neutralLosses;
                             var fragLabels=[];
                             var monLabels=[];
-
+                            var mzDifferences=[];
                             d.monomerNodeIdxs.forEach(function(idx){
                                 fragLabels.push("f"+idx);
                             });
@@ -82,10 +85,14 @@
                                 }
 
                             }
+                            mzDifferences.push(((tMz-expMz)/tMz)* Math.pow(10,6));
+                            mzDifferences.push(tMz-expMz);
+
                             annot.push({
                                 charge:charge,
+                                composition:d.composition.replace(/(\d+)/g,"<sub>"+"$1"+"</sub>"),
                                 mass:d.theoreticalMass,
-                                mzdiff:((((expMz*charge)-(tMz*charge))/(tMz*charge))* Math.pow(10,6)),
+                                mzdiff:mzDifferences,
                                 annot:a,
                                 fragLabels:fragLabels,
                                 monLabels:monLabels,
@@ -100,8 +107,9 @@
                         hasAnnot=false;
                         annot.push({
                             charge:0,
+                            composition:"",
                             mass:0,
-                            mzdiff:0,
+                            mzdiff:[0,0],
                             annot:"",
                             fragLabels:[],
                             monLabels:[],
@@ -112,11 +120,11 @@
                     peaks.push({
                         mz: d.mz,
                         i: d.i,
+                        isIsotope:d.isIsotope,
                         perci: (+d.i) / (maxI / 100),
                         annot:annot,
                         spectraAnnot:spectraAnnot,
-                        hasAnnot:hasAnnot,
-
+                        hasAnnot:hasAnnot
                     });
 
                 });

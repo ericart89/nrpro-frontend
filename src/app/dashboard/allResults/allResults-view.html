@@ -16,7 +16,7 @@
                  <th>Norine ID</th>
                  <th>ChEBI ID</th>
                  <th>NPAtlas ID</th>
-                 <th>Annotated Peaks</th>
+                 <th>Annotated Peaks (Isotopes)</th>
                  <th>Scored Peaks</th>
                  <th>P Value</th>
                  <th></th>
@@ -54,7 +54,7 @@
                      </div>
                  </td>
 
-                 <td>{{mapResults.get(f)[0].annotPeaks}}</td>
+                 <td>{{mapResults.get(f)[0].annotPeaks+"("+mapResults.get(f)[0].isotopePeaks+")"}}</td>
                  <td>{{mapResults.get(f)[0].scoredPeaks}}</td>
                  <td>{{mapResults.get(f)[0].pVal}}</td>
                  <td class="text-center" >
@@ -89,7 +89,7 @@
                      </div>
                  </td>
 
-                 <td>{{result.annotPeaks}}</td>
+                 <td>{{result.annotPeaks+"("+result.isotopePeaks+")"}}</td>
                  <td>{{result.scoredPeaks}}</td>
                  <td>{{result.pVal}}</td>
                  <td class="text-center">
