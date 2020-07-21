@@ -15,13 +15,14 @@
             </tr>
             </thead>
 
-            <tr ng-repeat="candidate in mapResults.get(currentFile)" ui-sref='results.file({"id": candidate.spectraId})' > <!--ng-repeat-start-->
+            <tr ng-repeat="candidate in mapResults.get(currentFile) | limitTo:5" ui-sref='results.file({"id": candidate.spectraId})' > <!--ng-repeat-start-->
                 <td>{{candidate.candidate.name}}</td><!--rowspan={{p.annot.length}}-->
                 <td>{{candidate.candidate.monoisotopicMass}}</td>
                 <td ng-bind-html="candidate.candidate.formula | safeHtml"></td>
                 <td>{{candidate.annotPeaks}}</td><!--rowspan={{p.annot.length}}-->
                 <td>{{candidate.scoredPeaks}}</td><!--rowspan={{p.annot.length}}-->
-                <td>{{candidate.pVal}}</td><!--rowspan={{p.annot.length}}-->
+                <td ng-if="inputSettings.useDecoy">{{candidate.strPVal}}</td>
+                <td ng-if="!inputSettings.useDecoy">-</td>
             </tr>
         </table>
     </div>

@@ -39,6 +39,7 @@
 
                 }, true);
 
+
                 function renderSpectrum(data, ionTypeAnnot) {
 
                     var margin = {top: 90, right: 40, bottom: 75, left: 40},
@@ -57,8 +58,6 @@
                     var xAxis = d3.svg.axis().scale(x).orient("bottom"),
                         xAxis2 = d3.svg.axis().scale(x2).orient("bottom"),
                         yAxis = d3.svg.axis().scale(y).orient("left");
-
-
 
                     x.domain(d3.extent(data, function(d) { return d.mz;}));
                     y.domain([0, d3.max(data, function(d) { return d.perci;})]);
@@ -106,8 +105,6 @@
                         .append("rect")
                         .attr("width", width)
                         .attr("height", height);
-
-
 
                     //enter
                     var bars =  focus.selectAll('.bar')
@@ -249,6 +246,8 @@
                         .attr("y", -6)
                         .attr("height", height2 + 7);
 
+
+
                     function brushed() {
                         //check if empty()
                         var updatedData;
@@ -266,12 +265,6 @@
                             brushStart=data[0].mz;
                             brushEnd=data[data.length-1].mz;
                         }
-
-
-                        //update
-                        var maxY=d3.max(updatedData, function(d) { return d.perci;});
-                        x.domain(d3.extent(updatedData, function(d) { return d.mz;}));
-                        y.domain([0,maxY]);
 
                         var selectedLabels=[];
                         if (updatedData.length>0){
@@ -324,6 +317,11 @@
 
                         }
 
+                        //update
+                        var maxY=d3.max(updatedData, function(d) { return d.perci;});
+                        x.domain(d3.extent(updatedData, function(d) { return d.mz;}));
+                        y.domain([0,maxY]);
+
                         focus.selectAll('.bar')
                             .attr("x", function (d, i) {
                                 var mz=x(d.mz);
@@ -360,6 +358,7 @@
                             });
                         focus.select(".x.axis").call(xAxis);
                         focus.select(".y.axis").call(yAxis);
+
                         if(addInvBars){
                             updatedData.splice(0,1);
                             updatedData.splice(updatedData.length-1,1);
@@ -368,7 +367,14 @@
                        //scope.$apply();
 
                     }
+                    /*
+                    function resetBrush() {
+                        brush
+                            .clear()
+                            .event(d3.select(".brush"));
+                    }*/
                 }
+
 
             }
         };

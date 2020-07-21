@@ -37,15 +37,14 @@
         return{
             restrict:'A',
             scope:{
-                data:"="
+                data:"=",
+                dtTolerance:"="
             },
             link:  function (scope, element) {
                 element.on("click",  function () {
                     var empty = false;
                     var input = $(this).parents("tr").find('input[type="text"]');
 
-
-                    //console.log($(this).parents("tr").children().first().css( "border-color" ,"red"));
                     input.each(function(){
                         if(!$(this).val()){
                             $(this).addClass("errorInput");//css( "border-color" ,"red");
@@ -54,18 +53,33 @@
                             $(this).removeClass("errorInput");
                         }
                     });
+
                     $(this).parents("tr").find(".error").first().focus();
+
+
                     if(!empty){
 
+                        if(scope.data.annot[0].annot.ionAnnot != input.eq(0).val()){
+                            scope.data.annot[0].fragLabels=[];
+                            scope.data.annot[0].monLabels=[];
+                            scope.data.annot[0].annot.ionAnnot= input.eq(0).val();
 
-                        scope.data.annot[0].charge= input.eq(0).val();
+                        }
+                        scope.data.annot[0].composition= input.eq(1).val();
+                        scope.data.annot[0].charge= input.eq(2).val();
+                        scope.data.annot[0].mass= input.eq(3).val();
+                        scope.data.annot[0].mzdiff[scope.dtTolerance]= input.eq(4).val();
+                        scope.data.annot[0].annot.full= input.eq(5).val();
+                        scope.data.annot[0].nl= input.eq(6).val();
+
+                        if(input.eq(0).val()!="-" || input.eq(5).val()!="-"){
+                            scope.data.hasAnnot=true;
+                        }
 
                         input.each(function(){
                             $(this).parent("td").html($(this).val());
-
-                            // console.log(  $(this).val());
-                            //if we want to change the original data in scope it has to be here!
                         });
+
                         $(this).parents("tr").find(".fa-check-circle, .fa-edit").toggle();
                     }
                 });

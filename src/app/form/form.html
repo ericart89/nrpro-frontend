@@ -26,7 +26,7 @@
                                                 <!-- Modal Header -->
                                                 <div class="modal-header">
                                                     <h1 class="modal-title">
-                                                        <span style="color: #003366;"><strong>rBAN</strong></span>
+                                                        <span style="color: #003366;"><strong>NRPro</strong></span>
                                                     </h1>
                                                     <button type="button" class="close" data-dismiss="modal">×</button>
                                                 </div>
@@ -35,22 +35,29 @@
                                                 <div class="modal-body">
 
                                                     <h3><strong><u>The tool</u></strong></h3>
-                                                    <p>rBAN (retroBiosynthetic Analyisis of Nonribosomal peptides) is&nbsp; a computational tool designed to predict the monomeric graph of NRPs from their atomic structure in SMILES format. This prediction is achieved through the &ldquo;in silico&rdquo; fragmentation of a chemical structure and matching the resulting fragments against the monomers of Norine for identification.</p>
-                                                    <h3><strong><u>Usage</u></strong></h3>
-                                                    <p><strong><em>Inputs Form</em></strong></p>
-                                                    <p><em><u>SMILES:</u></em> requires either the canonical or the isomeric SMILES of your target peptide.</p>
-                                                    <p><em><u>Name your peptide</u></em><em>:</em> this field is only used to name the outputs. By default it is set to &ldquo;Unknown&rdquo;.</p>
-                                                    <p><em><u>Norine Graph</u></em><em>:</em> Norine database annotates the NRPs using a graph representation. In case that you want to compare this annotation with the annotation provided by the software, the Norine graph should be introduced. The comparison of the two graphs is given in the output parameter named &ldquo;Correctness&rdquo;.</p>
+                                                    <p>NRPro is a computational tool for dereplication and automatic annotation of MS/MS spectra from peptidic natural products (PNPs).</p>
+                                                    <h3><strong><u>Form</u></strong></h3>
+                                                    <p><em><u>Ion tolerances:</u></em> Maximal values of 1 Da and/or 50 ppm.</p>
+                                                    <p><em><u>Inclusion of c/z ions</u></em><em>:</em> Refers to c/z fragment ions from amide/ester cleavages. For glycosidic
+                                                    cleavages they are always included.</p>
+                                                    <p><em><u>Deisotoping</u></em><em>:</em> Labels the isotopes but it does not remove them.</p>
+                                                    <p><em><u>Decoy</u></em><em>:</em> The decoy activation generates p-values associated with the identifications. Note that it slows down
+                                                    the process.</p>
+                                                    <p><em><u>Input spectra</u></em><em>:</em> Multiple files can be introduced with a maximum of 20 spectra.
+                                                        Mgf (recommended) and mzXML formats are accepted. The former has been more tested.</p>
                                                     <p>Click the button &ldquo;Load example&rdquo; to see an example query.</p>
-                                                    <p><strong><em>Outputs</em></strong></p>
-                                                    <p><em><u>Coverage</u></em>: The ratio of annotated atoms. A compound fully annotated will have a coverage of 1.</p>
-                                                    <p><em><u>Correctness</u></em>: The ratio of correctly annotated atoms assuming that the Norine graph provided is correct. A compound correctly annotated will have a correctness of 1.</p>
-                                                    <p><em><u>Downloads</u></em>:</p>
-                                                    <ul>
-                                                        <li><em>Images:</em> The resulting images can be downloaded in svg and png formats.</li>
-                                                        <li><em>JSON file:</em> It contains a monomeric graph and an atomic graph of the peptide. Both with their respective annotations. The edges of the monomeric graph are labelled specifying the type of bond linking the two monomers (amino, ester, etc). The source of the edge points to the carbon side of the bond, while the target corresponds to the heteroatom.</li>
-                                                    </ul>
-                                                    <p><em>Note that this tool was specifically design for NRPs, but it can also process proteogenic peptides.</em></p>
+
+                                                    <h3><strong><u>Tutorial video</u></strong></h3>
+
+                                                    <video width="400" controls>
+
+                                                        <source src="videos\NRPro.mp4" type="video/mp4">
+
+                                                        Your browser does not support HTML5 video.
+                                                    </video>
+
+
+
                                                 </div>
 
                                                 <!-- Modal footer -->
@@ -72,25 +79,26 @@
                                     </div>
                                     <form class="user mt-4">
 
-                                        <label for="inputMsmsTolerance">Parent Ion Tolerance</label>
+                                        <label  for="inputMsmsTolerance">Parent Ion Tolerance</label>
                                         <div class="input-group mb-4">
-                                            <input type="number" name= "parentTolerance" class="form-control" id="inputPrecursorTolerance"
-                                                   ng-model="spectra.parentTolerance" style="width: 75%">
-                                            <select class="custom-select" ng-model="spectra.parentMassUnit">
+                                            <input class="form-control" ng-class="{'border-danger': !isFirstInputValid}" type="number" name= "parentTolerance"  id="inputPrecursorTolerance"
+                                                   ng-model="spectra.parentTolerance" style="width: 75%" step=".01">
+                                            <select class="custom-select" ng-class="{'border-danger': !isFirstInputValid}" ng-model="spectra.parentMassUnit">
                                                 <option value="PPM">ppm</option>
                                                 <option value="DA">Da</option>
                                             </select>
+                                            <span class="text-danger" ng-show="!isFirstInputValid">The value must be within the allowed range.</span>
                                         </div>
 
                                         <label for="inputMsmsTolerance">MS/MS Tolerance</label>
-
                                         <div class="input-group mb-3">
-                                            <input type="number" name= "msmsTolerance" class="form-control" id="inputMsmsTolerance"
-                                                   ng-model="spectra.tolerance" style="width: 75%" >
-                                            <select class="custom-select" ng-model="spectra.msmsMassUnit">
+                                            <input type="number" name= "msmsTolerance" class="form-control" ng-class="{'border-danger': !isSecondInputValid}" id="inputMsmsTolerance"
+                                                   ng-model="spectra.tolerance" style="width: 75%" step=".01">
+                                            <select class="custom-select" ng-class="{'border-danger': !isSecondInputValid}" ng-model="spectra.msmsMassUnit">
                                                 <option value="PPM">ppm</option>
                                                 <option value="DA">Da</option>
                                             </select>
+                                            <span class="text-danger" ng-show="!isSecondInputValid">The value must be within the allowed range.</span>
                                         </div>
 
                                         <div class="form-group">
@@ -185,10 +193,11 @@
                                         <div class="row mt-3 justify-content-center" ng-style="{'visibility': isLoading ? 'visible' : 'hidden'}">
                                             <i class="fa fa-spinner fa-pulse fa-2x fa-fw"></i>
                                             <span class="sr-only">Loading...</span>
+                                            <span>This process may take a few minutes...</span>
                                         </div>
 
                                         <div class="alert alert-danger" role="alert" ng-style="{'visibility': serverError ? 'visible' : 'hidden'}">
-                                           Error in the submission. Please check the <a href="#" class="alert-link">format</a> of your inputs.
+                                           Error in the submission. Please submit a maximum of 20 spectra and check their <a href="#" class="alert-link" data-toggle="modal" data-target="#myModal">format</a>.
                                         </div>
 
                                     </form>
@@ -197,7 +206,7 @@
                                         <a class="small" href="" ng-click="loadExample()">Load example</a>
                                     </div>
                                     <div class="text-center">
-                                       <a class="small" href="http://www.sib.swiss/people/Emma.Ricart">Contact</a>
+                                       <a class="small" href="http://www.sib.swiss/people/Frederique.Lisacek">Contact</a>
                                     </div>
 
                                     <hr>

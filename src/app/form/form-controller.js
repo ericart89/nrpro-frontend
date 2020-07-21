@@ -6,6 +6,8 @@
     angular.module('dashboard').controller('formController', formController);
     formController.$inject = ["$scope",'MultiPartForm','SpectrumService'];
     function formController($scope,MultiPartForm,SpectrumService) {
+        $scope.isFirstInputValid=true;
+        $scope.isSecondInputValid=true;
         $scope.isLoading=false;
         $scope.serverError=false;
         $scope.protonAdducts=[
@@ -39,10 +41,45 @@
             isExample:false
         };
 
+
+
         $scope.sendFile = function(){
-            $scope.isLoading=true;
-            var fd=MultiPartForm.createMultiPartForm($scope.spectra,$scope.spectra.isExample);
-            SpectrumService.getAnnotatedSpectra(fd,$scope);
+            if($scope.spectra.parentTolerance!=null && $scope.spectra.parentTolerance!=""){
+                if($scope.spectra.parentMassUnit=="DA"){
+                    if($scope.spectra.parentTolerance<0 || $scope.spectra.parentTolerance>1){
+                        $scope.isFirstInputValid=false;
+                    }
+                }else if ($scope.spectra.parentMassUnit=="PPM"){
+                    if($scope.spectra.parentTolerance<0 || $scope.spectra.parentTolerance>50){
+                        $scope.isFirstInputValid=false;
+                    }
+                }
+            }else{
+                $scope.isFirstInputValid=false;
+            }
+
+            if($scope.spectra.tolerance!=null && $scope.spectra.tolerance!=""){
+                if($scope.spectra.msmsMassUnit=="DA"){
+                    if($scope.spectra.tolerance<0 || $scope.spectra.tolerance>1){
+                        $scope.isSecondInputValid=false;
+                    }
+                }else if ($scope.spectra.msmsMassUnit=="PPM"){
+                    if($scope.spectra.tolerance<0 || $scope.spectra.tolerance>50){
+                        $scope.isSecondInputValid=false;
+                    }
+                }
+            }else{
+                $scope.isSecondInputValid=false;
+            }
+
+
+            if($scope.isFirstInputValid  &&  $scope.isSecondInputValid){
+                $scope.isLoading=true;
+                var fd=MultiPartForm.createMultiPartForm($scope.spectra,$scope.spectra.isExample);
+                SpectrumService.getAnnotatedSpectra(fd,$scope);
+
+            }
+
         };
 
         $scope.loadExample= function() {

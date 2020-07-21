@@ -9,7 +9,8 @@
         service.getSingleSpectrum= function (spectraId) {
             return $http({
                 method: "GET",
-                url: ("http://localhost:8080/nrpro_webapp_war/webapi/Spectrum/"+spectraId)
+                url: ("https://web.expasy.org/nrpro-webapp/webapi/Spectrum/"+spectraId)
+                //http://localhost:8080/nrpro_webapp_war/webapi/Spectrum/
             });
 
         };

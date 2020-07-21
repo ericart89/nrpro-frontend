@@ -15,8 +15,6 @@
                     templateUrl : 'app/dashboard/dashboard.html',
                     controller:"dashboardController",
                     redirectTo: 'results.query',
-
-
                     resolve:{
                         resp:['ResultsService','$stateParams' ,function(ResultsService,$stateParams){
                             return ResultsService.getAnnotatedSpectra($stateParams.requestId);

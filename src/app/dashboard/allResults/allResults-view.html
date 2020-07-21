@@ -13,9 +13,10 @@
                  <th>Compound</th>
                  <th>Monoisotopic mass</th>
                  <th>Formula</th>
-                 <th>Norine ID</th>
-                 <th>ChEBI ID</th>
-                 <th>NPAtlas ID</th>
+                 <th>Norine</th>
+                 <th>ChEBI</th>
+                 <th>NPAtlas</th>
+                 <th>PubChem</th>
                  <th>Annotated Peaks (Isotopes)</th>
                  <th>Scored Peaks</th>
                  <th>P Value</th>
@@ -31,67 +32,80 @@
                  <td>{{mapResults.get(f)[0].candidate.name || 'Not found'}}</td><!--rowspan={{p.annot.length}}-->
                  <td>{{mapResults.get(f)[0].candidate.monoisotopicMass || '-'}}</td>
                  <td ng-bind-html="mapResults.get(f)[0].candidate.formula | safeHtml"></td>
-
-
                  <td>
-                     <div ng-repeat="norineId in mapResults.get(f)[0].candidate.externalIds.Norine">
+                     <div ng-repeat="norineId in mapResults.get(f)[0].candidate.externalIds.Norine | limitTo:3">
                          <a class="badge badge-success" ng-href="https://bioinfo.lifl.fr/norine/result.jsp?ID={{norineId}}"
                             target="_blank">{{norineId}}</a>
                      </div>
                  </td>
 
                  <td>
-                     <div ng-repeat="chebiId in mapResults.get(f)[0].candidate.externalIds.ChEBI">
+                     <div ng-repeat="chebiId in mapResults.get(f)[0].candidate.externalIds.ChEBI  | limitTo:3"  ng-if="$index < 4">
                          <a class="badge badge-info" ng-href="https://www.ebi.ac.uk/chebi/searchId.do?chebiId=CHEBI:{{chebiId}}"
                             target="_blank">{{chebiId}}</a>
                      </div>
                  </td>
 
                  <td>
-                     <div ng-repeat="npAtlasId in mapResults.get(f)[0].candidate.externalIds.NPAtlas">
+                     <div ng-repeat="npAtlasId in mapResults.get(f)[0].candidate.externalIds.NPAtlas | limitTo:3">
                          <a class="badge badge-primary" ng-href="https://www.npatlas.org/joomla/index.php/explore/compounds#npaid={{npAtlasId}}"
                             target="_blank">{{npAtlasId}}</a>
                      </div>
                  </td>
 
+                 <td>
+                     <div ng-repeat="pubchemId in mapResults.get(f)[0].candidate.externalIds.PubChem | limitTo:3">
+                         <a class="badge badge-warning" ng-href="https://pubchem.ncbi.nlm.nih.gov/compound/{{pubchemId}}" target="_blank">{{pubchemId}}</a>
+                     </div>
+                 </td>
+
                  <td>{{mapResults.get(f)[0].annotPeaks+"("+mapResults.get(f)[0].isotopePeaks+")"}}</td>
                  <td>{{mapResults.get(f)[0].scoredPeaks}}</td>
-                 <td>{{mapResults.get(f)[0].pVal}}</td>
+                 <td ng-if="inputSettings.useDecoy">{{mapResults.get(f)[0].strPVal}}</td>
+                 <td ng-if="!inputSettings.useDecoy">-</td>
+
                  <td class="text-center" >
                      <i class="fas fa-eye icon-gray" style="font-size: 15px;" ng-if="mapResults.get(f)[0].spectraId !=null" ui-sref='results.file({file:f,id:mapResults.get(f)[0].spectraId})'></i>
                  </td>
 
              </tr>
-             <tr class="extraAnnot" ng-repeat="result in mapResults.get(f).slice(1,mapResults.get(f).length)">
+             <tr class="extraAnnot" ng-repeat="result in mapResults.get(f).slice(1,mapResults.get(f).length)  | limitTo:9">
                  <td colspan="2"></td>
                  <td>{{result.candidate.name}}</td>
                  <td>{{result.candidate.monoisotopicMass}}</td>
                  <td ng-bind-html="result.candidate.formula | safeHtml"></td>
 
                  <td>
-                     <div ng-repeat="norineId in result.candidate.externalIds.Norine">
+                     <div ng-repeat="norineId in result.candidate.externalIds.Norine | limitTo:3">
                          <a class="badge badge-success" ng-href="https://bioinfo.lifl.fr/norine/result.jsp?ID={{norineId}}"
                             target="_blank">{{norineId}}</a>
                      </div>
                  </td>
 
                  <td>
-                     <div ng-repeat="chebiId in result.candidate.externalIds.ChEBI">
+                     <div ng-repeat="chebiId in result.candidate.externalIds.ChEBI  | limitTo:3">
                          <a class="badge badge-info" ng-href="https://www.ebi.ac.uk/chebi/searchId.do?chebiId=CHEBI:{{chebiId}}"
                             target="_blank">{{chebiId}}</a>
                      </div>
                  </td>
 
                  <td>
-                     <div ng-repeat="npAtlasId in result.candidate.externalIds.NPAtlas">
+                     <div ng-repeat="npAtlasId in result.candidate.externalIds.NPAtlas | limitTo:3">
                          <a class="badge badge-primary" ng-href="https://www.npatlas.org/joomla/index.php/explore/compounds#npaid={{npAtlasId}}"
                             target="_blank">{{npAtlasId}}</a>
                      </div>
                  </td>
 
+                 <td>
+                     <div ng-repeat="pubchemId in result.candidate.externalIds.PubChem | limitTo:3">
+                         <a class="badge badge-warning" ng-href="https://pubchem.ncbi.nlm.nih.gov/compound/{{pubchemId}}" target="_blank">{{pubchemId}}</a>
+                     </div>
+                 </td>
+
                  <td>{{result.annotPeaks+"("+result.isotopePeaks+")"}}</td>
                  <td>{{result.scoredPeaks}}</td>
-                 <td>{{result.pVal}}</td>
+                 <td ng-if="inputSettings.useDecoy">{{result.strPVal}}</td>
+                 <td ng-if="!inputSettings.useDecoy">-</td>
                  <td class="text-center">
                      <i class="fas fa-eye icon-gray" style="font-size: 15px;" ui-sref='results.file({file:f,id:result.spectraId})'></i>
                  </td>

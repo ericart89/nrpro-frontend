@@ -3,10 +3,19 @@
  */
 (function () {
     'use strict';
-    angular.module('dashboard').controller('dashboardController', dashboardController);
+    angular.module('dashboard')
+        .controller('dashboardController', dashboardController)
+        .filter('ext',ext);
     dashboardController.$inject = ["$scope",'resp'];
 
+    function ext(){
+        return function (text) {
+            return text.split('.')[0];
+        };
+    }
+
     function dashboardController($scope,resp) {
+
         $scope.isLoading=false;
 
         if ( window.history.replaceState ) {
@@ -15,6 +24,19 @@
 
         $scope.allResults=resp.data.results;//resp.data.results;
         var hasPVal=resp.data.hasPVal;
+        $scope.inputSettings={
+            parentTolerance:resp.data.parentTolerance,
+            parentMassUnit:resp.data.parentMassUnit,
+            tolerance:resp.data.tolerance,
+            msmsMassUnit:resp.data.msmsMassUnit,
+            deisotoping:resp.data.deisotoping,
+            useDecoy:resp.data.useDecoy,
+            hasZCions:resp.data.hasZCions,
+            protonAdduct:resp.data.protonAdduct,
+            neutrallosses:resp.data.neutrallosses,
+            adducts:resp.data.adducts,
+        };
+
 
         $scope.mapResults = new Map();
         $scope.allResults.forEach(function (d) {
@@ -36,15 +58,24 @@
         }
 
         $scope.files=Array.from($scope.mapResults.keys());
-
+        var keepItToggled= false;
         if ($(window).width() < 768) {
             $scope.toggled=true;
         }else{
-            $scope.toggled=false;}
+            if(!keepItToggled){
+                $scope.toggled=false;
+            }
+
+        }
 
         // Toggle the side navigation
         $scope.changeImg= function() {
             $scope.toggled = !$scope.toggled;
+            if($scope.toggled){
+                keepItToggled=true;
+            }else{
+                keepItToggled=false;
+            }
             $("body").toggleClass("sidebar-toggled");
             $(".sidebar").toggleClass("toggled");
             if ($(".sidebar").hasClass("toggled")) {
@@ -57,7 +88,9 @@
                 $('.sidebar .collapse').collapse('hide');
                 $scope.$apply(function() {$scope.toggled=true;});
             }else{
-                $scope.$apply(function() {$scope.toggled=false;});
+                if(!keepItToggled){
+                    $scope.$apply(function() {$scope.toggled=false;});
+                }
             }
         });
 
@@ -69,8 +102,6 @@
             }
         });
         $scope.isNewView=false;
-
-
 
     }
 })();

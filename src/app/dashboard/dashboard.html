@@ -34,11 +34,36 @@
         </a>
         <div id="collapseTwo" class="collapse" aria-labelledby="headingTwo" data-parent="#accordionSidebar">
           <div class="bg-white py-2 collapse-inner rounded" >
-            <a class="collapse-item" ng-repeat="f in files" ng-class="mapResults.get(f)[0].spectraId==null ? 'disabled': '' "
-               ui-sref="{{mapResults.get(f)[0].spectraId!=null ? 'results.file({file:f,id:mapResults.get(f)[0].spectraId})' : '.'}}">{{f}}</a>
+            <a class="collapse-item active" ng-repeat="f in files" ng-class="mapResults.get(f)[0].spectraId==null ? 'disabled': '' "
+               ui-sref="{{mapResults.get(f)[0].spectraId!=null ? 'results.file({file:f,id:mapResults.get(f)[0].spectraId})' : '.'}}">
+              {{f | ext | limitTo: 18}}...</a>
           </div>
         </div>
       </li>
+      <li class="nav-item">
+        <a class="nav-link collapsed"  data-toggle="collapse" data-target="#collapseThree" aria-expanded="true" aria-controls="collapseThree">
+          <i class="fas fa-fw fa-cog"></i>
+          <span>Input settings</span>
+        </a>
+        <div id="collapseThree" class="collapse" aria-labelledby="headingTwo" data-parent="#accordionSidebar">
+          <div class="bg-white collapse-inner rounded" >
+
+            <a class="collapse-item disabled">[M+{{inputSettings.protonAdduct}}]</a>
+            <a class="collapse-item disabled">Parent tol: {{inputSettings.parentTolerance}} {{inputSettings.parentMassUnit}}</a>
+            <a class="collapse-item disabled">Fragment tol: {{inputSettings.tolerance}} {{inputSettings.msmsMassUnit}}</a>
+            <a class="collapse-item disabled">Deisotoping: {{inputSettings.deisotoping}}</a>
+            <a class="collapse-item disabled">Decoy: {{inputSettings.useDecoy}}</a>
+            <a class="collapse-item disabled">Z/C included: {{inputSettings.hasZCions}}</a>
+            <a class="collapse-item disabled">NL: {{inputSettings.neutrallosses}}</a>
+            <a class="collapse-item disabled">Adducts: {{inputSettings.adducts}}</a>
+
+          </div>
+        </div>
+
+
+
+      </li>
+
 
       <!-- Divider -->
       <hr class="sidebar-divider">
@@ -72,7 +97,7 @@
       <footer class="sticky-footer bg-white">
         <div class="container my-auto">
           <div class="copyright text-center my-auto">
-            <span>Copyright &copy; NRPro 2019</span>
+            <span>NRPro 1.0v</span>
           </div>
         </div>
       </footer>

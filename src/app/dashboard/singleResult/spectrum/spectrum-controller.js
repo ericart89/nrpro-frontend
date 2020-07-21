@@ -19,12 +19,11 @@
 
                 function toUnicode(annot) {
                     var UCEnum = {
-                        A: "\u2090",
-                        E: "\u2091",
-                        T: "\u209c"
+                        "(A)":"ₐ",//\u2090
+                        "(E)":"ₑ",//\u2091",
+                        "(G)":"₉"//\u2089"
                     };
-                    "K(A)".replace(/\((.)\)/g,UCEnum[RegExp.$1]);
-                    var unicode= annot.replace(/\((.)\)/g,UCEnum[RegExp.$1]);
+                    var unicode= annot.replace(/\((.)\)/g,function($0) { return UCEnum[$0] });
                     return unicode.toLowerCase();
                 }
 
@@ -82,6 +81,7 @@
                                         ionAnnot:a.ionAnnot+chargeAnnot,
                                         condensedSeqAnnot:"["+a.condensed+"]"+chargeAnnot
                                     });
+                                    nl="-";
                                 }
 
                             }
@@ -97,23 +97,20 @@
                                 fragLabels:fragLabels,
                                 monLabels:monLabels,
                                 nl:nl,//d.fragmentAnnotation.neutralLoss
-
                             });
-
-
                         });
 
                     }else{
                         hasAnnot=false;
                         annot.push({
                             charge:0,
-                            composition:"",
+                            composition:"-",
                             mass:0,
                             mzdiff:[0,0],
-                            annot:"",
+                            annot:{ionAnnot:"-",full:"-"},
                             fragLabels:[],
                             monLabels:[],
-                            nl:""
+                            nl:"-"
                         });
                     }
 
@@ -162,13 +159,17 @@
                     $scope.peaks.forEach(function(d){
                         d.annot=[{
                             charge:0,
+                            composition:"-",
                             mass:0,
-                            mzdiff:0,
-                            annot:"",
-                            nl:""
+                            mzdiff:[0,0],
+                            annot:{ionAnnot:"-",full:"-"},
+                            fragLabels:[],
+                            monLabels:[],
+                            nl:"-"
                         }];
                         d.hasAnnot=false;
                     });
+
                 };
 
 
