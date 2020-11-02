@@ -12,12 +12,13 @@
         $scope.serverError=false;
         $scope.protonAdducts=[
             {label:"M+H", value:"H"},
-            {label:"M+2H", value:"2H"},
+            //{label:"M+2H", value:"2H"},
             {label:"M+Na", value:"Na"},
             {label:"M+K", value:"K"}
         ];
         $scope.spectra={
             file: "g",
+            chargeState:"0",
             parentTolerance:0.02,
             parentMassUnit:"DA",
             tolerance:0.01,
@@ -44,6 +45,10 @@
 
 
         $scope.sendFile = function(){
+            $scope.serverError=false;
+            $scope.isLoading=false;
+            $scope.isFirstInputValid=true;
+            $scope.isSecondInputValid=true;
             if($scope.spectra.parentTolerance!=null && $scope.spectra.parentTolerance!=""){
                 if($scope.spectra.parentMassUnit=="DA"){
                     if($scope.spectra.parentTolerance<0 || $scope.spectra.parentTolerance>1){
@@ -72,20 +77,19 @@
                 $scope.isSecondInputValid=false;
             }
 
-
             if($scope.isFirstInputValid  &&  $scope.isSecondInputValid){
                 $scope.isLoading=true;
                 var fd=MultiPartForm.createMultiPartForm($scope.spectra,$scope.spectra.isExample);
                 SpectrumService.getAnnotatedSpectra(fd,$scope);
-
             }
 
         };
 
         $scope.loadExample= function() {
-
+            $scope.serverError=false;
             $scope.spectra={
                 file: "g",
+                chargeState:"0",
                 parentTolerance:0.05,
                 parentMassUnit:"DA",
                 tolerance:0.02,
@@ -108,7 +112,6 @@
                 },
                 isExample:true
             };
-
         };
 
     }

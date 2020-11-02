@@ -8,10 +8,12 @@
     function SpectrumService($http,$state) {
         var service = this;
         service.getAnnotatedSpectra = function (formData,$scope) {
+
             $http({
                 method: "POST",
-                url: ("https://web.expasy.org/nrpro-webapp/webapi/Spectrum"),
+                url: ("http://localhost:8080/nrpro_webapp_war/webapi/Spectrum"),
                 //http://localhost:8080/nrpro_webapp_war/webapi/Spectrum
+                //"https://web.expasy.org/nrpro-webapp/webapi/Spectrum
                 //http://jerry.sib.swiss:8080/nrpro-webapp/webapi/Spectrum
                 data: formData,
                 transformRequest: angular.identity,
@@ -22,7 +24,15 @@
             },function errorCallback(response) {
                 $scope.isLoading=false;
                 $scope.serverError=true;
-                console.log("There was an error with the server");
+                if(response.data==null){
+                    console.log("There was an error with the server");
+                    $scope.messagetoshow="Sorry... it seems that the server is not responding. Try it later."
+                }else{
+                    $scope.messagetoshow=response.data.error;
+                }
+
+
+
             });
 
         };

@@ -23,6 +23,7 @@
         }
 
         $scope.allResults=resp.data.results;//resp.data.results;
+
         var hasPVal=resp.data.hasPVal;
         $scope.inputSettings={
             parentTolerance:resp.data.parentTolerance,

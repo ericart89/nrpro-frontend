@@ -35,7 +35,7 @@
                                                 <div class="modal-body">
 
                                                     <h3><strong><u>The tool</u></strong></h3>
-                                                    <p>NRPro is a computational tool for dereplication and automatic annotation of MS/MS spectra from peptidic natural products (PNPs).</p>
+                                                    <p>NRPro is a computational tool for <strong>dereplication</strong> (identification of known compounds) and <strong>automatic annotation</strong> of MS/MS spectra from peptidic natural products (PNPs).</p>
                                                     <h3><strong><u>Form</u></strong></h3>
                                                     <p><em><u>Ion tolerances:</u></em> Maximal values of 1 Da and/or 50 ppm.</p>
                                                     <p><em><u>Inclusion of c/z ions</u></em><em>:</em> Refers to c/z fragment ions from amide/ester cleavages. For glycosidic
@@ -112,6 +112,27 @@
 
                                         </div>
 
+
+                                        <div class="form-group">
+                                            <label for="inputMsmsTolerance">Precursor charge state</label>
+                                            <div>
+                                                <div class="custom-control custom-checkbox small custom-control-inline">
+                                                    <input type="radio" class="custom-control-input" id="singlyCharged" ng-model="spectra.chargeState" value="1">
+                                                    <label class="custom-control-label" for="singlyCharged">1 </label>
+                                                </div>
+
+                                                <div class="custom-control custom-checkbox small custom-control-inline">
+                                                    <input type="radio" class="custom-control-input" id="doublyCharged" ng-model="spectra.chargeState" value="2">
+                                                    <label class="custom-control-label" for="doublyCharged">2 </label>
+                                                </div>
+
+                                                <div class="custom-control custom-checkbox small custom-control-inline">
+                                                    <input type="radio" class="custom-control-input" id="undefinedCharge" ng-model="spectra.chargeState" value="0">
+                                                    <label class="custom-control-label" for="undefinedCharge">Defined in the spectra </label>
+                                                </div>
+
+                                            </div>
+                                        </div>
 
 
                                         <div class="form-group">
@@ -197,7 +218,8 @@
                                         </div>
 
                                         <div class="alert alert-danger" role="alert" ng-style="{'visibility': serverError ? 'visible' : 'hidden'}">
-                                           Error in the submission. Please submit a maximum of 20 spectra and check their <a href="#" class="alert-link" data-toggle="modal" data-target="#myModal">format</a>.
+                                            {{messagetoshow}}
+                                            <!-- T Error in the submission. Please submit a maximum of 20 spectra and check their <a href="#" class="alert-link" data-toggle="modal" data-target="#myModal">format</a>.-->
                                         </div>
 
                                     </form>

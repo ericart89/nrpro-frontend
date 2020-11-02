@@ -106,23 +106,32 @@
 
             <form class="form-inline">
                 <!--<i class="fas fa-sync-alt icon-gray" ng-click="refresh()"></i>-->
+                <!--
                 <span class="fa-stack mr-1 icon-gray" data-toggle="modal" data-target="#modalRmAnnot">
                   <i class="fas fa-trash fa-stack-2x "></i>
                   <i class="fas fa-pen fa-stack-1x"></i>
-                </span>
+                </span>-->
 
-                <!-- Modal -->
+                <!-- Modal
                 <div nrpro-modal message="All the annotations (automatic and manual) will be erased. Do you want to perfrom this action?"
                      callback= "removeAnnot()" class="modal fade" id="modalRmAnnot"
                      tabindex="-1" role="dialog" aria-labelledby="modalLabel" aria-hidden="true">
-                </div>
+                </div>-->
 
-                <button type="button" class="btn btn-sm xs btn-danger mr-4" data-toggle="modal" data-target="#modalReset">Reset</button>
+                <!--<button type="button" class="btn btn-sm xs btn-danger mr-4" data-toggle="modal" data-target="#modalReset">Reset</button>-->
 
-                <!-- Modal -->
+                <!-- Modal
                 <div  nrpro-modal callback="reset()" message="The manual changes will be erased to restore the original output. Do you want to perfrom this action?"
                       class="modal fade" id="modalReset" tabindex="-1" role="dialog" aria-labelledby="modalLabel" aria-hidden="true">
-                </div>
+                </div>-->
+
+
+                <button type="button" class="btn btn-sm xs btn-dark mr-4" data-toggle="modal" data-target="#modalAnnot">Request permanent annotations</button>
+
+               <div  nrpro-modal message="The annotations can be shared using the web app URL, but it expires in one month. To request a permanent URL and/or to block editing, please contact: Frederique.Lisacek@sib.swiss"
+                     class="modal fade" id="modalAnnot" tabindex="-1" role="dialog" aria-labelledby="modalLabel" aria-hidden="true">
+               </div>
+
 
                 <input ng-model="searchText" class=" form-control form-control-sm mr-4" type="text" placeholder="Search">
 
@@ -189,7 +198,7 @@
                     <td ng-bind-html="p.annot[0].annot.full | safeHtml"></td>
                     <td>{{p.annot[0].nl}}</td>
                     <td class="text-center">
-                        <i add-row data="p" dt-tolerance="mzDiffUnit" class="fas fa-check-circle icon-green"></i>
+                        <i add-row data="p" dt-tolerance="mzDiffUnit" spectrum-id="data" peak-idx="$index" class="fas fa-check-circle icon-green"></i>
                         <i edit-row class="fas fa-edit icon-blue"></i>
                     </td>
                 </tr>

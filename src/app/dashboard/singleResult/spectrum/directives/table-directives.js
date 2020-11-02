@@ -7,6 +7,7 @@
     var app=angular.module('dashboard');
 
     app.directive('detailsControl',detailsControl);
+
      function detailsControl () {
         return{
             restrict:'C',
@@ -33,12 +34,15 @@
     }
 
     app.directive('addRow',addRow);
-    function addRow () {
+    addRow.$inject = ["SingleSpectrumService"];
+    function addRow (SingleSpectrumService) {
         return{
             restrict:'A',
             scope:{
                 data:"=",
-                dtTolerance:"="
+                dtTolerance:"=",
+                spectrumId:"=",
+                peakIdx:"="
             },
             link:  function (scope, element) {
                 element.on("click",  function () {
@@ -56,10 +60,11 @@
 
                     $(this).parents("tr").find(".error").first().focus();
 
-
+                    var removeOldAnnot=false;
                     if(!empty){
 
                         if(scope.data.annot[0].annot.ionAnnot != input.eq(0).val()){
+                            removeOldAnnot=true;
                             scope.data.annot[0].fragLabels=[];
                             scope.data.annot[0].monLabels=[];
                             scope.data.annot[0].annot.ionAnnot= input.eq(0).val();
@@ -72,6 +77,9 @@
                         scope.data.annot[0].annot.full= input.eq(5).val();
                         scope.data.annot[0].nl= input.eq(6).val();
 
+                        //console.log(scope.data.annot[0]);
+
+
                         if(input.eq(0).val()!="-" || input.eq(5).val()!="-"){
                             scope.data.hasAnnot=true;
                         }
@@ -81,6 +89,9 @@
                         });
 
                         $(this).parents("tr").find(".fa-check-circle, .fa-edit").toggle();
+                        var editedData= {data:JSON.parse(angular.toJson(scope.data)), peakIdx:scope.peakIdx, removeOldAnnot:removeOldAnnot};
+                        SingleSpectrumService.submitEdition(scope.spectrumId._id.$oid,editedData);
+
                     }
                 });
             }
@@ -98,6 +109,7 @@
                         $(this).html('<input type="text" class="form-control form-control-sm" value="' + $(this).text() + '">');
                     });
                     $(this).parents("tr").find(".fa-check-circle, .fa-edit").toggle();
+
                 });
             }
         }

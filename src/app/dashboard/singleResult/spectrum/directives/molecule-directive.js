@@ -18,6 +18,7 @@
                         renderMolecule(data);
                     }
                 }, true);
+
                 function renderMolecule(data) {
                     //var data=scope.data;
                     var color = d3.scale.category10();

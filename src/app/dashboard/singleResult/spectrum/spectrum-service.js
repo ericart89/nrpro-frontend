@@ -9,10 +9,21 @@
         service.getSingleSpectrum= function (spectraId) {
             return $http({
                 method: "GET",
-                url: ("https://web.expasy.org/nrpro-webapp/webapi/Spectrum/"+spectraId)
+                url: ("http://localhost:8080/nrpro_webapp_war/webapi/Spectrum/"+spectraId)
                 //http://localhost:8080/nrpro_webapp_war/webapi/Spectrum/
+                //https://web.expasy.org/nrpro-webapp/webapi/Spectrum/
             });
 
+        };
+        service.submitEdition= function (spectraId,editedData) {
+            return $http({
+                method: "POST",
+                url: ("http://localhost:8080/nrpro_webapp_war/webapi/Spectrum/"+spectraId),
+                //http://localhost:8080/nrpro_webapp_war/webapi/Spectrum/
+                //https://web.expasy.org/nrpro-webapp/webapi/Spectrum/
+                data: JSON.stringify(editedData),
+                headers: {'Content-Type': 'application/json'}
+            });
         };
         return service;
     }

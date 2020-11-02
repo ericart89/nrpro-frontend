@@ -53,6 +53,7 @@
                             var charge=d.charge;
                             var tMz=+d.theoreticalMz;
                             var nl=d.neutralLosses;
+                            var massDifference=d.massDifference;
                             var fragLabels=[];
                             var monLabels=[];
                             var mzDifferences=[];
@@ -85,8 +86,13 @@
                                 }
 
                             }
-                            mzDifferences.push(((tMz-expMz)/tMz)* Math.pow(10,6));
-                            mzDifferences.push(tMz-expMz);
+
+                            if(massDifference==null){
+                                mzDifferences.push(((tMz-expMz)/tMz)* Math.pow(10,6));
+                                mzDifferences.push(tMz-expMz);
+                            }else{
+                                mzDifferences=massDifference;
+                            }
 
                             annot.push({
                                 charge:charge,
