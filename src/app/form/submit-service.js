@@ -11,9 +11,9 @@
 
             $http({
                 method: "POST",
-                url: ("http://localhost:8080/nrpro_webapp_war/webapi/Spectrum"),
+                url: ("https://web.expasy.org/nrpro-webapp/webapi/Spectrum"),
                 //http://localhost:8080/nrpro_webapp_war/webapi/Spectrum
-                //"https://web.expasy.org/nrpro-webapp/webapi/Spectrum
+                //https://web.expasy.org/nrpro-webapp/webapi/Spectrum
                 //http://jerry.sib.swiss:8080/nrpro-webapp/webapi/Spectrum
                 data: formData,
                 transformRequest: angular.identity,

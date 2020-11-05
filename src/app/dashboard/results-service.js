@@ -10,9 +10,10 @@
         service.getAnnotatedSpectra = function (requestId) {
             return $http({
                 method: "GET",
-                url: ("http://localhost:8080/nrpro_webapp_war/webapi/Spectrum/request/"+requestId),
+                url: ("https://web.expasy.org/nrpro-webapp/webapi/Spectrum/request/"+requestId),
                 //http://localhost:8080/nrpro_webapp_war/webapi/Spectrum/request/
                 //https://web.expasy.org/nrpro-webapp/webapi/Spectrum/request/
+                //http://jerry.sib.swiss:8080/nrpro-webapp/webapi/Spectrum/request/
             });
 
         };
