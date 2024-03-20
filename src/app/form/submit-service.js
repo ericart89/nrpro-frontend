@@ -11,7 +11,7 @@
 
             $http({
                 method: "POST",
-                url: ("https://web.expasy.org/nrpro-webapp/webapi/Spectrum"),
+                url: ("http://localhost:8080/nrpro-backend/webapi/Spectrum"),
                 //http://localhost:8080/nrpro_webapp_war/webapi/Spectrum
                 //https://web.expasy.org/nrpro-webapp/webapi/Spectrum
                 //http://jerry.sib.swiss:8080/nrpro-webapp/webapi/Spectrum
@@ -22,6 +22,7 @@
             }).then(function(response) {
                 $state.go('results',{requestId:response.data.requestId});//can give parameters too
             },function errorCallback(response) {
+                console.log($scope)
                 $scope.isLoading=false;
                 $scope.serverError=true;
                 if(response.data==null){

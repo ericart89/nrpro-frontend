@@ -7,7 +7,7 @@
         service.getSpectrumTest = function () {
             return $http({
                 method: "GET",
-                url: ("http://localhost:8080/nrpro_webapp_war/webapi/TestSpectrum")
+                url: ("http://localhost:8080/nrpro-backend/webapi/TestSpectrum")
             });
 
         };
