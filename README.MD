@@ -16,7 +16,7 @@ Before deploying the application, please change the API calls accordingly in the
 src/app/test/testSpectrum-service.js
 src/app/form/submit-service.js
 src/app/dashboard/results-service.js
-src/app/dashboard/singleResult/spectrum/spectrum-service.js
+src/app/dashboard/singleResult/spectrum/spectrum-service.js => TWO URLS TO CHANGE!
 ```
 
 ## Deployment

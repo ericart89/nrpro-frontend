@@ -22,7 +22,7 @@
             }).then(function(response) {
                 $state.go('results',{requestId:response.data.requestId});//can give parameters too
             },function errorCallback(response) {
-                console.log($scope)
+
                 $scope.isLoading=false;
                 $scope.serverError=true;
                 if(response.data==null){
