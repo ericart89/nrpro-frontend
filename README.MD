@@ -8,9 +8,7 @@ The project is a git submodule of [NRPro-webapp](https://bitbucket.org/sib-pig/r
 components of the application can be deployed with docker-compose.
 
 ## Before starting
-src/app/test/testSpectrum-service.js
-src/app/form/submit-service.js
-src/app/dashboard/results-service.js
+
 
 Before deploying the application, please change the API calls accordingly in the following scripts of the code:
 
@@ -18,6 +16,7 @@ Before deploying the application, please change the API calls accordingly in the
 src/app/test/testSpectrum-service.js
 src/app/form/submit-service.js
 src/app/dashboard/results-service.js
+src/app/dashboard/singleResult/spectrum/spectrum-service.js
 ```
 
 ## Deployment
