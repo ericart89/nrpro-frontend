@@ -1,10 +1,10 @@
 
 # NRPro-frontend
 
-This is the web application version of [NRPro](https://bitbucket.org/sib-pig/rban/src/master/). It was build with
+This is the web application version of [NRPro](https://bitbucket.org/sib-pig/nrpro-private/src/master/). It was build with
 AngularJS and the same project contains a Docker file to facilitate deployment.
 
-The project is a git submodule of [NRPro-webapp](https://bitbucket.org/sib-pig/rban/src/master/) where all the
+The project is a git submodule of [NRPro-webapp](https://bitbucket.org/sib-pig/nrpro-webapp/src/master/) where all the
 components of the application can be deployed with docker-compose.
 
 ## Before starting
@@ -34,7 +34,7 @@ sudo docker run -p 8000:8000 [IMAGE NAME]
 
 ## Citation
 
-Ricart, E., Pupin, M., MÃ¼ller, M. et al. Automatic annotation and dereplication of tandem mass spectra of peptidic natural products.
+Ricart, E., Pupin, M., Müller, M. et al. Automatic annotation and dereplication of tandem mass spectra of peptidic natural products.
 https://pubs.acs.org/doi/10.1021/acs.analchem.0c03208
 
 ## License
