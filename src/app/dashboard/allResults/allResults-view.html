@@ -34,7 +34,7 @@
                  <td ng-bind-html="mapResults.get(f)[0].candidate.formula | safeHtml"></td>
                  <td>
                      <div ng-repeat="norineId in mapResults.get(f)[0].candidate.externalIds.Norine | limitTo:3">
-                         <a class="badge badge-success" ng-href="https://bioinfo.lifl.fr/norine/result.jsp?ID={{norineId}}"
+                         <a class="badge badge-success" ng-href="https://norine.univ-lille.fr/norine/result.jsp?ID={{norineId}}"
                             target="_blank">{{norineId}}</a>
                      </div>
                  </td>
@@ -77,7 +77,7 @@
 
                  <td>
                      <div ng-repeat="norineId in result.candidate.externalIds.Norine | limitTo:3">
-                         <a class="badge badge-success" ng-href="https://bioinfo.lifl.fr/norine/result.jsp?ID={{norineId}}"
+                         <a class="badge badge-success" ng-href="https://norine.univ-lille.fr/norine/result.jsp?ID={{norineId}}"
                             target="_blank">{{norineId}}</a>
                      </div>
                  </td>
