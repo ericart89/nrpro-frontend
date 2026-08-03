@@ -13,13 +13,13 @@ The frontend is containerized using Docker and is included as a Git submodule of
 ### Spectrum submission
 
 <p align="center">
-  <img src="docs/nrpro_dashboard.png" width="900">
+  <img src="docs/nrpro_form2.png" width="900">
 </p>
 
 ### Annotation results 
 
 <p align="center">
-  <img src="docs/nrpro_form2.png" width="900">
+  <img src="docs/nrpro_dashboard.png" width="900">
 </p>
 
 
